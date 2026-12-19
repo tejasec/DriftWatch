@@ -1,0 +1,42 @@
+{
+  "name": "dependency-night-watch",
+  "version": "1.0.0",
+  "description": "Omega agent team for overnight dependency updates, Tirion headless healing, and SonarQube verified PR gate",
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/index.ts",
+    "watch": "tsx src/index.ts --schedule",
+    "demo:crash": "tsx src/cli-tools.ts demo-crash",
+    "recover": "tsx src/cli-tools.ts recover",
+    "schedule:tick": "tsx src/cli-tools.ts schedule-tick",
+    "test": "tsx --test src/**/*.test.ts",
+    "test:coverage": "node -e \"import('node:fs').then(m=>m.mkdirSync('coverage',{recursive:true}))\" && node --import tsx --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info src/**/*.test.ts",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "omega",
+    "tirion",
+    "sonarqube",
+    "agent",
+    "night-watch",
+    "dependencies"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

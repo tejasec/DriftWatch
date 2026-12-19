@@ -1,0 +1,6 @@
+{
+  "id": "dependency-night-watch",
+  "name": "Dependency Night Watch",
+  "instructions": "Coordinate overnight dependency checks: scan outdated and vulnerable packages, delegate isolated updates to headless Tirion, verify tests and SonarQube quality gate before staging or opening PRs, and write an honest Morning Report.",
+  "model": "echo"
+}

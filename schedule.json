@@ -1,0 +1,7 @@
+{
+  "scheduleId": "dependency-night-watch",
+  "taskId": "nightly-dependency-scan",
+  "cadence": "interval",
+  "intervalMs": 3600000,
+  "lastRunAt": "2026-12-19T00:00:00.000Z"
+}
