@@ -1,6 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import type { PackageOutcomeStatus, PackageRunRecord, RunLedger } from "./types.js";
+import type {
+  PackageOutcomeStatus,
+  PackageRunRecord,
+  RunLedger,
+  SonarIssueRunRecord,
+} from "./types.js";
 
 const TERMINAL_STATUSES = new Set<PackageOutcomeStatus>([
   "updated_verified",
@@ -128,6 +133,20 @@ export function upsertPackageRecord(
     packages: {
       ...ledger.packages,
       [record.name]: record,
+    },
+  };
+}
+
+export function upsertSonarIssueRecord(
+  ledger: RunLedger,
+  record: SonarIssueRunRecord
+): RunLedger {
+  return {
+    ...ledger,
+    updatedAt: new Date().toISOString(),
+    sonarIssues: {
+      ...ledger.sonarIssues,
+      [record.key]: record,
     },
   };
 }

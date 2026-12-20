@@ -1,4 +1,5 @@
-import type { SonarCondition, SonarGateResult } from "./types.js";
+import { isAbsolute, normalize } from "node:path";
+import type { SonarCondition, SonarGateResult, SonarIssue } from "./types.js";
 
 export interface SonarCheckOptions {
   readonly hostUrl: string;
@@ -149,5 +150,115 @@ export async function checkSonarQualityGate(options: SonarCheckOptions): Promise
         checkedAt: new Date().toISOString(),
       };
     }
+  }
+}
+
+export interface SonarIssuesFetchOptions {
+  readonly hostUrl: string;
+  readonly projectKey: string;
+  readonly token: string;
+  readonly branch?: string;
+  readonly maxIssues?: number;
+  readonly fetchImpl?: typeof fetch;
+}
+
+export interface SonarIssuesFetchResult {
+  readonly issues: readonly SonarIssue[];
+  readonly warning?: string;
+}
+
+interface SonarIssuesApiResponse {
+  readonly issues?: readonly {
+    readonly key?: string;
+    readonly rule?: string;
+    readonly severity?: string;
+    readonly type?: string;
+    readonly message?: string;
+    readonly component?: string;
+    readonly line?: number;
+  }[];
+}
+
+function extractSafeFilePath(component: string | undefined): string | null {
+  if (!component) return null;
+  const colonIdx = component.indexOf(":");
+  if (colonIdx === -1) return null;
+  const rawPath = component.slice(colonIdx + 1).trim();
+  if (!rawPath || rawPath.includes("\\") || isAbsolute(rawPath)) return null;
+  const normalized = normalize(rawPath);
+  if (normalized === "." || normalized.startsWith("..") || normalized.split("/").includes("..")) {
+    return null;
+  }
+  return normalized;
+}
+
+function buildIssuesSearchUrl(options: SonarIssuesFetchOptions): URL {
+  const cleanHost = options.hostUrl.replace(/\/+$/, "");
+  const url = new URL(`${cleanHost}/api/issues/search`);
+  url.searchParams.set("componentKeys", options.projectKey);
+  url.searchParams.set("resolved", "false");
+  url.searchParams.set("statuses", "OPEN,REOPENED");
+  url.searchParams.set("severities", "BLOCKER,CRITICAL,MAJOR");
+  url.searchParams.set("s", "SEVERITY");
+  url.searchParams.set("asc", "false");
+  url.searchParams.set("ps", String(options.maxIssues ?? 10));
+  if (options.branch) {
+    url.searchParams.set("branch", options.branch);
+  }
+  return url;
+}
+
+export async function fetchOpenSonarIssues(
+  options: SonarIssuesFetchOptions
+): Promise<SonarIssuesFetchResult> {
+  if (!options.projectKey || !options.token) {
+    return {
+      issues: [],
+      warning: "SonarQube issue scan skipped: missing SONAR_PROJECT_KEY or SONAR_TOKEN.",
+    };
+  }
+
+  const fetchFn = options.fetchImpl ?? globalThis.fetch;
+  const url = buildIssuesSearchUrl(options);
+
+  try {
+    const response = await fetchFn(url, {
+      headers: {
+        Authorization: buildAuthHeader(options.token),
+        Accept: "application/json",
+      },
+      signal: AbortSignal.timeout(15_000),
+    });
+
+    if (!response.ok) {
+      return {
+        issues: [],
+        warning: `SonarQube issue search returned HTTP ${response.status} ${response.statusText}.`,
+      };
+    }
+
+    const payload = (await response.json()) as SonarIssuesApiResponse;
+    const issues: SonarIssue[] = [];
+    for (const raw of payload.issues ?? []) {
+      const filePath = extractSafeFilePath(raw.component);
+      if (!raw.key || !raw.rule || !filePath) continue;
+      issues.push({
+        key: raw.key,
+        rule: raw.rule,
+        severity: raw.severity ?? "MAJOR",
+        type: raw.type ?? "CODE_SMELL",
+        message: raw.message ?? "",
+        component: raw.component ?? "",
+        filePath,
+        line: typeof raw.line === "number" ? raw.line : null,
+      });
+    }
+    return { issues };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return {
+      issues: [],
+      warning: `SonarQube issue search failed: ${message}`,
+    };
   }
 }

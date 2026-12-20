@@ -12,7 +12,9 @@ Built on `@future-agi/omega-core`, `@future-agi/omega-sdk`, and `@future-agi/ome
 1. **Scanner Agent** (`src/agents/scanner.ts`) — Runs `npm outdated --json --long` and `npm audit --json`, filters by `UPDATE_POLICY`, skips packages in `@future-agi/omega-memory` cooldown or already handled, and caps each run at `MAX_UPDATES_PER_RUN`.
 2. **Updater Worker** (`src/agents/updater.ts`) — Creates an isolated git worktree per package (`state/worktrees/`) and hands the update + breaking-change fix prompt to headless `tirion --prompt -` with a deterministic `--session-id` (`--resume-existing`) inside a `LocalSandbox` with `inheritEnv: false`.
 3. **Verification & PR Gate** (`src/agents/gate.ts`) — Runs `TARGET_TEST_CMD` and checks the SonarQube quality gate API (`/api/qualitygates/project_status`). **Fail-closed by default**: stages a draft PR (`runs/prs/*.json` + local branch) or opens a GitHub PR (`gh pr create`) only when tests pass and SonarQube returns `OK` (unless `ALLOW_SONAR_SKIP=true` is set for offline local demos).
-4. **Morning Report** (`src/agents/reporter.ts`) — Uses an `@future-agi/omega-sdk` agent (deterministic keyless reporter by default, live LLM when `OMEGA_LIVE_MODEL` / `OMEGA_MODEL` is set) to write `runs/<runId>/morning-report.md` and `morning-report.json` with counts, package outcomes, crashes/resumes, SonarQube status, honest failures, and PRs ready for approval. Optional Slack/Discord webhook delivery via `MORNING_REPORT_WEBHOOK_URL`.
+   - **Self-healing retry loop**: When tests fail or SonarQube returns `FAIL` (never on `SKIPPED` or `ERROR`), DriftWatch resumes the **same Tirion session in the same worktree** up to `MAX_GATE_HEAL_ATTEMPTS` (default `1`, range `0..2`), persisting incremented `healAttempts` atomically before each retry.
+   - **SonarQube open-issue auto-fixer**: Polls `/api/issues/search` for open `BLOCKER`/`CRITICAL`/`MAJOR` issues (`ENABLE_SONAR_ISSUE_FIXER=true`, capped at `MAX_SONAR_ISSUES_PER_RUN=2`) and runs them through the same isolated worktree + headless Tirion + verification gate + crash-safe ledger pipeline.
+4. **Morning Report** (`src/agents/reporter.ts`) — Uses an `@future-agi/omega-sdk` agent (deterministic keyless reporter by default, live LLM when `OMEGA_LIVE_MODEL` / `OMEGA_MODEL` is set) to write `runs/<runId>/morning-report.md` and `morning-report.json` with counts (including `selfHealed`, `sonarIssuesFound`, and `sonarIssuesFixed`), package outcomes, SonarQube issue fixes, crashes/resumes, honest failures, and PRs ready for approval. Optional Slack/Discord webhook delivery via `MORNING_REPORT_WEBHOOK_URL`.
 
 ## Requirements
 
@@ -39,6 +41,9 @@ SONAR_HOST_URL=https://sonarqube.us   # or https://sonarcloud.io
 SONAR_PROJECT_KEY=your-project-key
 SONAR_TOKEN=your-sonarqube-token
 ALLOW_SONAR_SKIP=false
+MAX_GATE_HEAL_ATTEMPTS=1
+ENABLE_SONAR_ISSUE_FIXER=true
+MAX_SONAR_ISSUES_PER_RUN=2
 ```
 
 > Never commit `.env` or paste tokens into `runs/` logs. Parent secrets (`SONAR_TOKEN`, `GITHUB_TOKEN`, LLM API keys) are redacted from logs and withheld from Tirion's `LocalSandbox` (`inheritEnv: false`).

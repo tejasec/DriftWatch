@@ -53,6 +53,9 @@ export interface DriftWatchConfig {
   readonly sonarToken: string;
   readonly targetSonarWaitMs: number;
   readonly allowSonarSkip: boolean;
+  readonly maxGateHealAttempts: number;
+  readonly enableSonarIssueFixer: boolean;
+  readonly maxSonarIssuesPerRun: number;
   readonly omegaModel: string;
   readonly morningReportWebhookUrl: string;
   readonly runsDir: string;
@@ -153,6 +156,38 @@ export interface PackageRunRecord {
   readonly updater: UpdaterResult | null;
   readonly gate: PrGateResult | null;
   readonly attempts: number;
+  readonly healAttempts?: number;
+  readonly updatedAt: string;
+  readonly error: string | null;
+}
+
+export interface SonarIssue {
+  readonly key: string;
+  readonly rule: string;
+  readonly severity: string;
+  readonly type: string;
+  readonly message: string;
+  readonly component: string;
+  readonly filePath: string;
+  readonly line: number | null;
+}
+
+export interface SonarIssueRunRecord {
+  readonly key: string;
+  readonly rule: string;
+  readonly severity: string;
+  readonly type: string;
+  readonly filePath: string;
+  readonly line: number | null;
+  readonly message: string;
+  readonly status: PackageOutcomeStatus;
+  readonly sessionId: string | null;
+  readonly branchName: string | null;
+  readonly worktreePath: string | null;
+  readonly updater: UpdaterResult | null;
+  readonly gate: PrGateResult | null;
+  readonly attempts: number;
+  readonly healAttempts?: number;
   readonly updatedAt: string;
   readonly error: string | null;
 }
@@ -178,6 +213,8 @@ export interface RunLedger {
   readonly crashNotes: readonly CrashResumeNote[];
   readonly scan: ScanSummary | null;
   readonly packages: Record<string, PackageRunRecord>;
+  readonly sonarIssueScan?: readonly SonarIssue[];
+  readonly sonarIssues?: Record<string, SonarIssueRunRecord>;
   readonly warnings: readonly string[];
 }
 
@@ -227,6 +264,9 @@ export interface MorningReportData {
     readonly prsOpened: number;
     readonly prsStaged: number;
     readonly failed: number;
+    readonly selfHealed: number;
+    readonly sonarIssuesFound: number;
+    readonly sonarIssuesFixed: number;
     readonly skippedByPolicy: number;
     readonly skippedByMemory: number;
   };

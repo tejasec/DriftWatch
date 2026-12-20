@@ -139,11 +139,19 @@ function evaluateSonarGatePolicy(
   return { ok: false, reason: `SonarQube quality gate ${sonar.status}: ${sonar.detail}` };
 }
 
+export interface PrMeta {
+  readonly title: string;
+  readonly body: string;
+  readonly slugName: string;
+  readonly slugVersion: string;
+}
+
 export interface RunGateOptions {
   readonly config: DriftWatchConfig;
   readonly runId: string;
   readonly candidate: PackageCandidate;
   readonly updater: UpdaterResult;
+  readonly prMeta?: PrMeta;
   readonly extraSecrets?: readonly string[];
   readonly testRunner?: TestRunner;
   readonly sonarChecker?: SonarChecker;
@@ -217,8 +225,12 @@ export async function runVerificationGate(options: RunGateOptions): Promise<PrGa
     };
   }
 
-  const title = `chore(deps): bump ${candidate.name} to ${candidate.targetVersion}`;
-  const body = buildPrBody(candidate, updater, testResult.exitCode, sonar);
+  const title =
+    options.prMeta?.title ?? `chore(deps): bump ${candidate.name} to ${candidate.targetVersion}`;
+  const body =
+    options.prMeta?.body ?? buildPrBody(candidate, updater, testResult.exitCode, sonar);
+  const slugName = options.prMeta?.slugName ?? candidate.name;
+  const slugVersion = options.prMeta?.slugVersion ?? candidate.targetVersion;
   const commitResult = await commitWorktreeChanges(updater.worktreePath, title);
 
   if (config.prMode === "github") {
@@ -248,7 +260,7 @@ export async function runVerificationGate(options: RunGateOptions): Promise<PrGa
   const prDraftPath = join(
     config.runsDir,
     "prs",
-    `${runId}-${sanitizeSlug(candidate.name)}-${sanitizeSlug(candidate.targetVersion)}.json`
+    `${runId}-${sanitizeSlug(slugName)}-${sanitizeSlug(slugVersion)}.json`
   );
   writeJsonAtomic(prDraftPath, {
     runId,

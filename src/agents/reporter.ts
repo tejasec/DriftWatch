@@ -4,29 +4,54 @@ import { agent, runAgent } from "@future-agi/omega-sdk";
 import { liveOrScripted } from "@future-agi/omega-core/testing";
 import { writeJsonAtomic } from "../checkpoint.js";
 import { redactSecrets } from "../logger.js";
-import type { MorningReportData, DriftWatchConfig, PackageRunRecord, RunLedger } from "../types.js";
+import type {
+  MorningReportData,
+  DriftWatchConfig,
+  PackageRunRecord,
+  RunLedger,
+  SonarIssueRunRecord,
+} from "../types.js";
+
+function isVerifiedOutcome(status: string): boolean {
+  return (
+    status === "updated_verified" ||
+    status === "updated_pr_opened" ||
+    status === "updated_pr_staged"
+  );
+}
+
+function isFailedOutcome(status: string): boolean {
+  return (
+    status === "update_failed" ||
+    status === "tests_failed" ||
+    status === "sonar_failed" ||
+    status === "sonar_blocked"
+  );
+}
 
 function computeReportCounts(ledger: RunLedger): MorningReportData["counts"] {
   const outcomes = Object.values(ledger.packages);
+  const sonarOutcomes = Object.values(ledger.sonarIssues ?? {});
+  const sonarIssuesFixed = sonarOutcomes.filter((item) => isVerifiedOutcome(item.status)).length;
   return {
     totalOutdated: ledger.scan?.totalOutdated ?? 0,
     totalVulnerable: ledger.scan?.totalVulnerable ?? 0,
     candidatesQueued: ledger.scan?.candidates.length ?? 0,
-    updatedAndVerified: outcomes.filter(
-      (pkg) =>
-        pkg.status === "updated_verified" ||
-        pkg.status === "updated_pr_opened" ||
-        pkg.status === "updated_pr_staged"
-    ).length,
-    prsOpened: outcomes.filter((pkg) => pkg.status === "updated_pr_opened").length,
-    prsStaged: outcomes.filter((pkg) => pkg.status === "updated_pr_staged").length,
-    failed: outcomes.filter(
-      (pkg) =>
-        pkg.status === "update_failed" ||
-        pkg.status === "tests_failed" ||
-        pkg.status === "sonar_failed" ||
-        pkg.status === "sonar_blocked"
-    ).length,
+    updatedAndVerified: outcomes.filter((pkg) => isVerifiedOutcome(pkg.status)).length,
+    prsOpened:
+      outcomes.filter((pkg) => pkg.status === "updated_pr_opened").length +
+      sonarOutcomes.filter((item) => item.status === "updated_pr_opened").length,
+    prsStaged:
+      outcomes.filter((pkg) => pkg.status === "updated_pr_staged").length +
+      sonarOutcomes.filter((item) => item.status === "updated_pr_staged").length,
+    failed:
+      outcomes.filter((pkg) => isFailedOutcome(pkg.status)).length +
+      sonarOutcomes.filter((item) => isFailedOutcome(item.status)).length,
+    selfHealed:
+      outcomes.filter((pkg) => (pkg.healAttempts ?? 0) > 0 && isVerifiedOutcome(pkg.status)).length +
+      sonarOutcomes.filter((item) => (item.healAttempts ?? 0) > 0 && isVerifiedOutcome(item.status)).length,
+    sonarIssuesFound: ledger.sonarIssueScan?.length ?? sonarOutcomes.length,
+    sonarIssuesFixed,
     skippedByPolicy: ledger.scan?.skippedByPolicy.length ?? 0,
     skippedByMemory: ledger.scan?.skippedByMemory.length ?? 0,
   };
@@ -41,6 +66,13 @@ function collectIssues(ledger: RunLedger): string[] {
       issues.push(`${pkg.name}@${pkg.targetVersion}: ${pkg.gate.blockReason}`);
     }
   }
+  for (const sonarIssue of Object.values(ledger.sonarIssues ?? {})) {
+    if (sonarIssue.error) {
+      issues.push(`sonar:${sonarIssue.key} (${sonarIssue.rule}): ${sonarIssue.error}`);
+    } else if (sonarIssue.gate && !sonarIssue.gate.gatePassed && sonarIssue.gate.blockReason) {
+      issues.push(`sonar:${sonarIssue.key} (${sonarIssue.rule}): ${sonarIssue.gate.blockReason}`);
+    }
+  }
   if (ledger.scan) {
     for (const warning of ledger.scan.warnings) {
       issues.push(warning);
@@ -52,8 +84,11 @@ function collectIssues(ledger: RunLedger): string[] {
 function buildDeterministicSummary(data: Omit<MorningReportData, "summaryText" | "modelUsed">): string {
   const lines = [
     `Checked ${data.counts.totalOutdated} outdated and ${data.counts.totalVulnerable} vulnerable package(s).`,
-    `Queued ${data.counts.candidatesQueued}, verified ${data.counts.updatedAndVerified}, opened ${data.counts.prsOpened} PR(s), staged ${data.counts.prsStaged} draft PR(s), and recorded ${data.counts.failed} failure(s)/block(s).`,
+    `Queued ${data.counts.candidatesQueued}, verified ${data.counts.updatedAndVerified}, fixed ${data.counts.sonarIssuesFixed}/${data.counts.sonarIssuesFound} SonarQube issue(s), opened ${data.counts.prsOpened} PR(s), staged ${data.counts.prsStaged} draft PR(s), and recorded ${data.counts.failed} failure(s)/block(s).`,
   ];
+  if (data.counts.selfHealed > 0) {
+    lines.push(`Self-healed ${data.counts.selfHealed} item(s) at the verification gate.`);
+  }
   if (data.resumeCount > 0) {
     lines.push(
       `Recovered from ${data.resumeCount} crash/restart event(s) without repeating finished steps.`
@@ -67,7 +102,10 @@ function buildDeterministicSummary(data: Omit<MorningReportData, "summaryText" |
   return lines.join(" ");
 }
 
-function renderMarkdown(report: MorningReportData): string {
+function renderMarkdown(
+  report: MorningReportData,
+  sonarOutcomes: readonly SonarIssueRunRecord[]
+): string {
   const lines: string[] = [
     `# DriftWatch — Morning Report`,
     "",
@@ -94,6 +132,9 @@ function renderMarkdown(report: MorningReportData): string {
     `| PRs opened | ${report.counts.prsOpened} |`,
     `| PR drafts staged | ${report.counts.prsStaged} |`,
     `| Failed / blocked | ${report.counts.failed} |`,
+    `| Self-healed at gate | ${report.counts.selfHealed} |`,
+    `| SonarQube issues found | ${report.counts.sonarIssuesFound} |`,
+    `| SonarQube issues fixed | ${report.counts.sonarIssuesFixed} |`,
     `| Skipped (policy) | ${report.counts.skippedByPolicy} |`,
     `| Skipped (memory cooldown/dedupe) | ${report.counts.skippedByMemory} |`,
     "",
@@ -112,6 +153,23 @@ function renderMarkdown(report: MorningReportData): string {
       const refLabel = pkg.gate?.prRef ? `\`${pkg.gate.prRef}\`` : "—";
       lines.push(
         `| \`${pkg.name}\` | ${pkg.targetVersion} | ${pkg.status} | ${testsLabel} | ${sonarLabel} | ${refLabel} |`
+      );
+    }
+  }
+
+  lines.push("", `## SonarQube Issues`, "");
+  if (sonarOutcomes.length === 0) {
+    lines.push("No open SonarQube issues were fixed or attempted in this run.");
+  } else {
+    lines.push("| Key | Rule | Severity | File | Status | Tests | SonarQube | PR / Ref |");
+    lines.push("| --- | --- | --- | --- | --- | --- | --- | --- |");
+    for (const issue of sonarOutcomes) {
+      const testsLabel = issue.gate ? (issue.gate.testsPassed ? "PASS" : "FAIL") : "—";
+      const sonarLabel = issue.gate ? issue.gate.sonar.status : "—";
+      const refLabel = issue.gate?.prRef ? `\`${issue.gate.prRef}\`` : "—";
+      const loc = issue.line !== null ? `${issue.filePath}:${issue.line}` : issue.filePath;
+      lines.push(
+        `| \`${issue.key}\` | \`${issue.rule}\` | ${issue.severity} | \`${loc}\` | ${issue.status} | ${testsLabel} | ${sonarLabel} | ${refLabel} |`
       );
     }
   }
@@ -157,7 +215,10 @@ function renderMarkdown(report: MorningReportData): string {
   return `${lines.join("\n")}\n`;
 }
 
-function buildPrsReady(outcomes: readonly PackageRunRecord[]): MorningReportData["prsReady"] {
+function buildPrsReady(
+  outcomes: readonly PackageRunRecord[],
+  sonarOutcomes: readonly SonarIssueRunRecord[]
+): MorningReportData["prsReady"] {
   const ready: MorningReportData["prsReady"][number][] = [];
   for (const pkg of outcomes) {
     if (pkg.gate && (pkg.gate.prAction === "opened" || pkg.gate.prAction === "staged") && pkg.gate.prRef) {
@@ -168,6 +229,18 @@ function buildPrsReady(outcomes: readonly PackageRunRecord[]): MorningReportData
         ref: pkg.gate.prRef,
         branchName: pkg.branchName,
         sonarStatus: pkg.gate.sonar.status,
+      });
+    }
+  }
+  for (const issue of sonarOutcomes) {
+    if (issue.gate && (issue.gate.prAction === "opened" || issue.gate.prAction === "staged") && issue.gate.prRef) {
+      ready.push({
+        packageName: `sonar:${issue.key}`,
+        targetVersion: issue.rule,
+        mode: issue.gate.prAction,
+        ref: issue.gate.prRef,
+        branchName: issue.branchName,
+        sonarStatus: issue.gate.sonar.status,
       });
     }
   }
@@ -186,15 +259,17 @@ export async function generateMorningReport(
   options: GenerateReportOptions
 ): Promise<{ readonly report: MorningReportData; readonly markdownPath: string; readonly jsonPath: string }> {
   const outcomes = Object.values(options.ledger.packages);
+  const sonarOutcomes = Object.values(options.ledger.sonarIssues ?? {});
   const counts = computeReportCounts(options.ledger);
   const issues = collectIssues(options.ledger);
   const startedMs = Date.parse(options.ledger.startedAt);
   const generatedAt = new Date().toISOString();
   const durationMs = Number.isNaN(startedMs) ? 0 : Math.max(0, Date.now() - startedMs);
 
+  const totalSucceeded = counts.updatedAndVerified + counts.sonarIssuesFixed;
   let status: MorningReportData["status"] = "succeeded";
-  if (counts.failed > 0 && counts.updatedAndVerified > 0) status = "partial";
-  else if (counts.failed > 0 && counts.updatedAndVerified === 0) status = "failed";
+  if (counts.failed > 0 && totalSucceeded > 0) status = "partial";
+  else if (counts.failed > 0 && totalSucceeded === 0) status = "failed";
 
   const baseData: Omit<MorningReportData, "summaryText" | "modelUsed"> = {
     runId: options.ledger.runId,
@@ -208,7 +283,7 @@ export async function generateMorningReport(
     crashNotes: options.ledger.crashNotes,
     counts,
     outcomes,
-    prsReady: buildPrsReady(outcomes),
+    prsReady: buildPrsReady(outcomes, sonarOutcomes),
     issues,
     memoryHighlights: options.memoryHighlights,
   };
@@ -257,7 +332,7 @@ export async function generateMorningReport(
   mkdirSync(options.runDir, { recursive: true });
   const markdownPath = join(options.runDir, "morning-report.md");
   const jsonPath = join(options.runDir, "morning-report.json");
-  writeFileSync(markdownPath, renderMarkdown(report), "utf8");
+  writeFileSync(markdownPath, renderMarkdown(report, sonarOutcomes), "utf8");
   writeJsonAtomic(jsonPath, report);
 
   if (options.config.morningReportWebhookUrl) {

@@ -12,7 +12,7 @@ import {
   isGitRepository,
   removeWorktree,
 } from "./git-worktree.js";
-import { checkSonarQualityGate } from "./sonarqube.js";
+import { checkSonarQualityGate, fetchOpenSonarIssues } from "./sonarqube.js";
 
 function initTempRepo(dir: string): void {
   execFileSync("git", ["init", "-b", "main"], { cwd: dir });
@@ -132,5 +132,84 @@ describe("sonarqube", () => {
     });
     assert.equal(res.status, "ERROR");
     assert.match(res.detail, /401/);
+  });
+
+  it("fetchOpenSonarIssues skips cleanly when credentials are missing", async () => {
+    const result = await fetchOpenSonarIssues({
+      hostUrl: "https://sonarqube.us",
+      projectKey: "",
+      token: "",
+    });
+    assert.equal(result.issues.length, 0);
+    assert.match(result.warning ?? "", /SONAR_PROJECT_KEY/);
+  });
+
+  it("fetchOpenSonarIssues parses valid issues and drops path-traversal entries", async () => {
+    const mockFetch: typeof fetch = async (input) => {
+      const url = new URL(String(input));
+      assert.equal(url.pathname, "/api/issues/search");
+      assert.equal(url.searchParams.get("resolved"), "false");
+      assert.equal(url.searchParams.get("severities"), "BLOCKER,CRITICAL,MAJOR");
+      return new Response(
+        JSON.stringify({
+          issues: [
+            {
+              key: "ISS-1",
+              rule: "typescript:S2486",
+              severity: "CRITICAL",
+              type: "CODE_SMELL",
+              message: "Handle this exception",
+              component: "demo-proj:src/app.ts",
+              line: 42,
+            },
+            {
+              key: "ISS-BAD",
+              rule: "typescript:S100",
+              severity: "MAJOR",
+              type: "CODE_SMELL",
+              message: "Traversal",
+              component: "demo-proj:../../etc/passwd",
+              line: 1,
+            },
+            {
+              key: "ISS-NOCOLON",
+              rule: "typescript:S101",
+              severity: "MAJOR",
+              type: "CODE_SMELL",
+              message: "Missing colon",
+              component: "demo-proj",
+              line: 1,
+            },
+          ],
+        }),
+        { status: 200 }
+      );
+    };
+
+    const result = await fetchOpenSonarIssues({
+      hostUrl: "https://sonarqube.us",
+      projectKey: "demo-proj",
+      token: "squ_dummy_token_value",
+      maxIssues: 5,
+      fetchImpl: mockFetch,
+    });
+    assert.equal(result.warning, undefined);
+    assert.equal(result.issues.length, 1);
+    assert.equal(result.issues[0]?.key, "ISS-1");
+    assert.equal(result.issues[0]?.filePath, "src/app.ts");
+    assert.equal(result.issues[0]?.line, 42);
+  });
+
+  it("fetchOpenSonarIssues returns a warning on HTTP failure", async () => {
+    const errFetch: typeof fetch = async () =>
+      new Response("Forbidden", { status: 403, statusText: "Forbidden" });
+    const result = await fetchOpenSonarIssues({
+      hostUrl: "https://sonarqube.us",
+      projectKey: "demo-proj",
+      token: "squ_dummy_token_value",
+      fetchImpl: errFetch,
+    });
+    assert.equal(result.issues.length, 0);
+    assert.match(result.warning ?? "", /403/);
   });
 });
