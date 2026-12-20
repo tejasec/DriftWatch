@@ -16,7 +16,7 @@ import {
   createInitialLedger,
   isTerminalPackageStatus,
 } from "./checkpoint.js";
-import { NightWatchMemory } from "./memory.js";
+import { DriftWatchMemory } from "./memory.js";
 import {
   evaluateDueEpoch,
   advanceScheduleAfterSuccess,
@@ -25,7 +25,7 @@ import {
 } from "./scheduler.js";
 
 function withTempDir(fn: (dir: string) => void | Promise<void>): Promise<void> {
-  const dir = mkdtempSync(join(tmpdir(), "dnw-core-test-"));
+  const dir = mkdtempSync(join(tmpdir(), "driftwatch-core-test-"));
   return Promise.resolve(fn(dir)).finally(() => {
     rmSync(dir, { recursive: true, force: true });
   });
@@ -127,12 +127,12 @@ describe("checkpoint and ledger persistence", () => {
   });
 });
 
-describe("NightWatchMemory", () => {
+describe("DriftWatchMemory", () => {
   it("persists failed-package cooldowns and duplicate-PR guards across reloads", async () => {
     await withTempDir(async (dir) => {
       const memoryFile = join(dir, "memory.json");
       const now = new Date("2026-12-19T02:00:00.000Z");
-      const mem1 = new NightWatchMemory(memoryFile);
+      const mem1 = new DriftWatchMemory(memoryFile);
       await mem1.recordPackageOutcome({
         packageName: "lodash",
         targetVersion: "4.18.0",
@@ -148,7 +148,7 @@ describe("NightWatchMemory", () => {
         at: now,
       });
 
-      const mem2 = new NightWatchMemory(memoryFile);
+      const mem2 = new DriftWatchMemory(memoryFile);
       const failureCheck = await mem2.shouldSkip("lodash", "4.18.0", 24, new Date("2026-12-19T10:00:00.000Z"));
       assert.equal(failureCheck.skip, true);
       assert.match(failureCheck.reason, /cooldown/i);
@@ -170,7 +170,7 @@ describe("scheduler", () => {
       writeFileSync(
         schedulePath,
         JSON.stringify({
-          scheduleId: "dnw",
+          scheduleId: "driftwatch",
           taskId: "scan",
           cadence: "interval",
           intervalMs: 3_600_000,

@@ -1,5 +1,5 @@
 import { isAbsolute, relative, resolve } from "node:path";
-import type { NightWatchConfig, PrMode, UpdatePolicy } from "./types.js";
+import type { DriftWatchConfig, PrMode, UpdatePolicy } from "./types.js";
 
 const VALID_PR_MODES = new Set<PrMode>(["stage", "github"]);
 const VALID_POLICIES = new Set<UpdatePolicy>([
@@ -78,7 +78,7 @@ export function ensureWithinDir(baseDir: string, targetPath: string): string {
   return resolvedTarget;
 }
 
-export function collectSecretValues(config: NightWatchConfig, env: NodeJS.ProcessEnv = process.env): string[] {
+export function collectSecretValues(config: DriftWatchConfig, env: NodeJS.ProcessEnv = process.env): string[] {
   const candidates = [
     config.sonarToken,
     config.morningReportWebhookUrl,
@@ -97,7 +97,7 @@ export function loadConfig(
   env: Record<string, string | undefined> = process.env,
   argv: readonly string[] = process.argv.slice(2),
   cwd: string = process.cwd()
-): NightWatchConfig {
+): DriftWatchConfig {
   const targetArg = readFlagValue(argv, "--target");
   const targetRepoPath = resolve(cwd, targetArg ?? env.TARGET_REPO_PATH ?? "./fixtures/sample-target");
   const runsDir = resolve(cwd, env.RUNS_DIR ?? "./runs");

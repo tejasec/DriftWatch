@@ -28,7 +28,7 @@ import {
 } from "./checkpoint.js";
 import { collectSecretValues } from "./config.js";
 import { createRunLogger, type RunLogger } from "./logger.js";
-import { NightWatchMemory } from "./memory.js";
+import { DriftWatchMemory } from "./memory.js";
 import { join } from "node:path";
 import { runScannerAgent, type NpmRunner } from "./agents/scanner.js";
 import { runUpdaterWorker, type SubagentProfileFactory } from "./agents/updater.js";
@@ -41,7 +41,7 @@ import {
 import { generateMorningReport } from "./agents/reporter.js";
 import type {
   CrashResumeNote,
-  NightWatchConfig,
+  DriftWatchConfig,
   PackageCandidate,
   PackageOutcomeStatus,
   PackageRunRecord,
@@ -61,7 +61,7 @@ export interface WorkflowDependencies {
 }
 
 export interface RunWorkflowInput {
-  readonly config: NightWatchConfig;
+  readonly config: DriftWatchConfig;
   readonly runId: string;
   readonly epochId: string;
   readonly resume?: boolean;
@@ -79,7 +79,7 @@ export interface RunWorkflowResult {
   readonly ledger: RunLedger;
 }
 
-function createReporterModel(config: NightWatchConfig): ModelProvider {
+function createReporterModel(config: DriftWatchConfig): ModelProvider {
   return liveOrScripted({
     scripted: {
       id: "deterministic-handover-note",
@@ -105,10 +105,10 @@ function createReporterModel(config: NightWatchConfig): ModelProvider {
 
 function createReporterAgentSpec(model: ModelProvider) {
   return {
-    id: "night-watch-reporter",
+    id: "driftwatch-reporter",
     name: "Morning Handover Narrator",
     instructions:
-      "Produce one concise, honest sentence summarizing the overnight Dependency Night Watch run from the provided facts.",
+      "Produce one concise, honest sentence summarizing the overnight DriftWatch run from the provided facts.",
     model: model.id,
     tools: [] as string[],
   };
@@ -117,8 +117,8 @@ function createReporterAgentSpec(model: ModelProvider) {
 function buildWorkflow(model: ModelProvider): AgentWorkflow {
   const reporterSpec = createReporterAgentSpec(model);
   return defineWorkflow({
-    id: "dependency-night-watch",
-    name: "Dependency Night Watch",
+    id: "driftwatch",
+    name: "DriftWatch",
     steps: [
       inputStep("input"),
       toolStep("scan_dependencies", "scan_dependencies", {
@@ -183,11 +183,11 @@ function buildPendingRecord(candidate: PackageCandidate, existing?: PackageRunRe
 }
 
 function createWorkflowTools(params: {
-  readonly config: NightWatchConfig;
+  readonly config: DriftWatchConfig;
   readonly runId: string;
   readonly epochId: string;
   readonly logger: RunLogger;
-  readonly memory: NightWatchMemory;
+  readonly memory: DriftWatchMemory;
   readonly secrets: readonly string[];
   readonly deps: WorkflowDependencies;
   readonly getLedger: () => RunLedger;
@@ -472,11 +472,11 @@ function createWorkflowTools(params: {
   return [scanTool, updateTool, gateTool, reportTool];
 }
 
-export async function runNightWatchWorkflow(input: RunWorkflowInput): Promise<RunWorkflowResult> {
+export async function runDriftWatchWorkflow(input: RunWorkflowInput): Promise<RunWorkflowResult> {
   const { config, runId, epochId, deps = {} } = input;
   const secrets = collectSecretValues(config);
   const logger = createRunLogger(config.runsDir, runId, epochId, secrets);
-  const memory = new NightWatchMemory(join(config.stateDir, "memory.json"));
+  const memory = new DriftWatchMemory(join(config.stateDir, "memory.json"));
   const model = createReporterModel(config);
 
   const savedCheckpoint = input.resume

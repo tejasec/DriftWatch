@@ -5,7 +5,7 @@ import { writeJsonAtomic } from "./checkpoint.js";
 import type { DueEpochDecision, ScheduleConfig } from "./types.js";
 
 const DEFAULT_SCHEDULE: ScheduleConfig = {
-  scheduleId: "dependency-night-watch",
+  scheduleId: "driftwatch",
   taskId: "nightly-dependency-scan",
   cadence: "interval",
   intervalMs: 3_600_000,
@@ -108,7 +108,7 @@ export function triggerOmegaDurableDueRun(
         "--run-store",
         runStore,
         "--input-template",
-        "Run Dependency Night Watch for {epochId}.",
+        "Run DriftWatch for {epochId}.",
         "--json",
       ],
       { cwd, encoding: "utf8", timeout: 30_000 }

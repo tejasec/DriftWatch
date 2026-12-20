@@ -11,7 +11,7 @@ import {
 import { readCheckpoint } from "./checkpoint.js";
 import { loadConfig } from "./config.js";
 import { triggerOmegaDurableDueRun } from "./scheduler.js";
-import { runNightWatchWorkflow } from "./workflow.js";
+import { runDriftWatchWorkflow } from "./workflow.js";
 
 const THIS_FILE = fileURLToPath(import.meta.url);
 
@@ -63,7 +63,7 @@ async function runCrashChild(demoRoot: string): Promise<void> {
     },
     []
   );
-  await runNightWatchWorkflow({
+  await runDriftWatchWorkflow({
     config,
     runId: "demo-crash-run",
     epochId: "demo-epoch-1",
@@ -102,7 +102,7 @@ export async function runPullThePlugDemo(): Promise<{
   readonly resumed: boolean;
   readonly reportPath: string;
 }> {
-  const demoRoot = mkdtempSync(join(tmpdir(), "dnw-crash-demo-"));
+  const demoRoot = mkdtempSync(join(tmpdir(), "driftwatch-crash-demo-"));
   const repoDir = join(demoRoot, "repo");
   const stateDir = join(demoRoot, "state");
   const runsDir = join(demoRoot, "runs");
@@ -161,7 +161,7 @@ export async function runPullThePlugDemo(): Promise<{
       },
       []
     );
-    const result = await runNightWatchWorkflow({
+    const result = await runDriftWatchWorkflow({
       config,
       runId: "demo-crash-run",
       epochId: "demo-epoch-1",
@@ -214,7 +214,7 @@ async function runRecoverCommand(): Promise<void> {
   const store = new FileSubagentSessionStore(storePath);
   const supervisor = new SubagentSupervisor({ store });
   try {
-    const swept = await supervisor.sweepStaleSessions("operator ran night-watch recover");
+    const swept = await supervisor.sweepStaleSessions("operator ran driftwatch recover");
     const all = await store.list();
     console.log(`[recover] Total sessions=${all.length}, sweptStale=${swept.length}.`);
     for (const session of all) {

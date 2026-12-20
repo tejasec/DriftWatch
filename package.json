@@ -1,5 +1,5 @@
 {
-  "name": "dependency-night-watch",
+  "name": "driftwatch",
   "version": "1.0.0",
   "description": "Omega agent team for overnight dependency updates, Tirion headless healing, and SonarQube verified PR gate",
   "type": "module",
@@ -23,7 +23,7 @@
     "tirion",
     "sonarqube",
     "agent",
-    "night-watch",
+    "driftwatch",
     "dependencies"
   ],
   "author": "",

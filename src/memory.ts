@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 import { FileMemoryStore, type MemoryRecord } from "@future-agi/omega-memory";
 import type { PackageOutcomeStatus } from "./types.js";
 
-const WORKSPACE_ID = "dependency-night-watch";
+const WORKSPACE_ID = "driftwatch";
 
 const PR_COMPLETE_STATUSES = new Set<PackageOutcomeStatus>([
   "updated_pr_opened",
@@ -31,7 +31,7 @@ export interface MemorySkipDecision {
   readonly reason: string;
 }
 
-export class NightWatchMemory {
+export class DriftWatchMemory {
   private readonly store: FileMemoryStore;
 
   constructor(filePath: string) {

@@ -4,7 +4,7 @@ import { agent, runAgent } from "@future-agi/omega-sdk";
 import { liveOrScripted } from "@future-agi/omega-core/testing";
 import { writeJsonAtomic } from "../checkpoint.js";
 import { redactSecrets } from "../logger.js";
-import type { MorningReportData, NightWatchConfig, PackageRunRecord, RunLedger } from "../types.js";
+import type { MorningReportData, DriftWatchConfig, PackageRunRecord, RunLedger } from "../types.js";
 
 function computeReportCounts(ledger: RunLedger): MorningReportData["counts"] {
   const outcomes = Object.values(ledger.packages);
@@ -69,7 +69,7 @@ function buildDeterministicSummary(data: Omit<MorningReportData, "summaryText" |
 
 function renderMarkdown(report: MorningReportData): string {
   const lines: string[] = [
-    `# Dependency Night Watch — Morning Report`,
+    `# DriftWatch — Morning Report`,
     "",
     `- **Run ID:** \`${report.runId}\``,
     `- **Epoch:** \`${report.epochId}\``,
@@ -175,7 +175,7 @@ function buildPrsReady(outcomes: readonly PackageRunRecord[]): MorningReportData
 }
 
 export interface GenerateReportOptions {
-  readonly config: NightWatchConfig;
+  readonly config: DriftWatchConfig;
   readonly ledger: RunLedger;
   readonly memoryHighlights: readonly string[];
   readonly runDir: string;
@@ -267,7 +267,7 @@ export async function generateMorningReport(
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          text: `Dependency Night Watch (${report.status.toUpperCase()}) — ${report.summaryText}`,
+          text: `DriftWatch (${report.status.toUpperCase()}) — ${report.summaryText}`,
         }),
         signal: AbortSignal.timeout(10_000),
       });

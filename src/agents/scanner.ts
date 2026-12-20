@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import type { NightWatchMemory } from "../memory.js";
+import type { DriftWatchMemory } from "../memory.js";
 import type {
   PackageCandidate,
   ScanSummary,
@@ -225,7 +225,7 @@ export interface ScanDependenciesOptions {
   readonly epochId: string;
   readonly policy: UpdatePolicy;
   readonly maxUpdates: number;
-  readonly memory: NightWatchMemory;
+  readonly memory: DriftWatchMemory;
   readonly cooldownHours: number;
   readonly npmRunner?: NpmRunner;
 }

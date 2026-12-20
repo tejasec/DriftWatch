@@ -1,4 +1,4 @@
-# Dependency Night Watch
+# DriftWatch
 
 A crash-safe, scheduled **Omega** agent team that monitors a target repository overnight, delegates each dependency upgrade and breaking-change fix to headless **Tirion** (`tirion --prompt`), gates every PR on tests plus the **SonarQube** quality gate, logs every step to `runs/`, and leaves an honest **Morning Report** waiting for you.
 

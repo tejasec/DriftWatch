@@ -31,7 +31,7 @@ async function runGit(
 export function buildBranchName(packageName: string, targetVersion: string): string {
   const pkgSlug = sanitizeSlug(packageName).slice(0, 40);
   const verSlug = sanitizeSlug(targetVersion).slice(0, 20);
-  return `night-watch/${pkgSlug}-${verSlug}`;
+  return `driftwatch/${pkgSlug}-${verSlug}`;
 }
 
 export function buildWorktreePath(
@@ -121,9 +121,9 @@ export async function commitWorktreeChanges(
   await runGit(worktreePath, ["add", "-A"]);
   await runGit(worktreePath, [
     "-c",
-    "user.name=Dependency Night Watch",
+    "user.name=DriftWatch",
     "-c",
-    "user.email=night-watch@users.noreply.github.com",
+    "user.email=driftwatch@users.noreply.github.com",
     "commit",
     "-m",
     message,

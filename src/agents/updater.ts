@@ -12,7 +12,7 @@ import {
 import { sanitizeSlug } from "../config.js";
 import { ensureWorktree, getChangedFiles } from "../git-worktree.js";
 import { redactSecrets } from "../logger.js";
-import type { NightWatchConfig, PackageCandidate, UpdaterResult } from "../types.js";
+import type { DriftWatchConfig, PackageCandidate, UpdaterResult } from "../types.js";
 
 export interface TirionProfileContext {
   readonly worktreePath: string;
@@ -24,7 +24,7 @@ export interface TirionProfileContext {
 export type SubagentProfileFactory = (ctx: TirionProfileContext) => SubagentProfile;
 
 export interface RunUpdaterOptions {
-  readonly config: NightWatchConfig;
+  readonly config: DriftWatchConfig;
   readonly runId: string;
   readonly candidate: PackageCandidate;
   readonly existingSessionId?: string | null;
@@ -35,7 +35,7 @@ export interface RunUpdaterOptions {
 export function buildTirionSessionId(runId: string, packageName: string): string {
   const safe = sanitizeSlug(`${runId}-${packageName}`).slice(0, 100);
   // Tirion reserves the `sess_` prefix for its own IDs.
-  return `nightwatch-${safe}`.slice(0, 120);
+  return `driftwatch-${safe}`.slice(0, 120);
 }
 
 export function buildUpdatePrompt(candidate: PackageCandidate): string {
@@ -56,7 +56,7 @@ export function buildUpdatePrompt(candidate: PackageCandidate): string {
 }
 
 export function buildTirionProfile(
-  config: NightWatchConfig,
+  config: DriftWatchConfig,
   ctx: TirionProfileContext
 ): SubagentProfile {
   const args: string[] = [
@@ -188,7 +188,7 @@ export async function runUpdaterWorker(options: RunUpdaterOptions): Promise<Upda
       sandbox,
       trace,
       cwd: worktree.worktreePath,
-      parent: { agentId: "dependency-night-watch" },
+      parent: { agentId: "driftwatch" },
       metadata: {
         runId,
         packageName: candidate.name,

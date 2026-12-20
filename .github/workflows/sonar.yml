@@ -36,5 +36,5 @@ jobs:
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL || 'https://sonarqube.us' }}
         with:
           args: >
-            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY || 'dependency-night-watch' }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY || 'driftwatch' }}
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}

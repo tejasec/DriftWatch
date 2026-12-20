@@ -27,12 +27,12 @@ function initTempRepo(dir: string): void {
 
 describe("git-worktree", () => {
   it("creates, reuses, commits, and removes an isolated update worktree", async () => {
-    const repo = mkdtempSync(join(tmpdir(), "dnw-repo-"));
-    const stateDir = mkdtempSync(join(tmpdir(), "dnw-state-"));
+    const repo = mkdtempSync(join(tmpdir(), "driftwatch-repo-"));
+    const stateDir = mkdtempSync(join(tmpdir(), "driftwatch-state-"));
     try {
       initTempRepo(repo);
       assert.equal(await isGitRepository(repo), true);
-      assert.equal(buildBranchName("@scope/pkg", "2.1.0"), "night-watch/scope-pkg-2-1-0");
+      assert.equal(buildBranchName("@scope/pkg", "2.1.0"), "driftwatch/scope-pkg-2-1-0");
 
       const first = await ensureWorktree({
         repoPath: repo,

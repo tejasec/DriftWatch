@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createShellSubagentProfile } from "@future-agi/omega-core";
 import { loadConfig } from "./config.js";
-import { NightWatchMemory } from "./memory.js";
+import { DriftWatchMemory } from "./memory.js";
 import { createInitialLedger, upsertPackageRecord } from "./checkpoint.js";
 import { classifyBumpType, matchesPolicy, runScannerAgent } from "./agents/scanner.js";
 import { runUpdaterWorker, buildTirionSessionId } from "./agents/updater.js";
@@ -34,10 +34,10 @@ describe("scanner agent", () => {
     assert.equal(classifyBumpType("1.2.3", "1.3.0"), "minor");
     assert.equal(classifyBumpType("1.2.3", "2.0.0"), "major");
 
-    const dir = mkdtempSync(join(tmpdir(), "dnw-scan-"));
+    const dir = mkdtempSync(join(tmpdir(), "driftwatch-scan-"));
     try {
       writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "app" }));
-      const memory = new NightWatchMemory(join(dir, "memory.json"));
+      const memory = new DriftWatchMemory(join(dir, "memory.json"));
       await memory.recordPackageOutcome({
         packageName: "cooldown-pkg",
         targetVersion: "1.1.0",
@@ -101,9 +101,9 @@ describe("scanner agent", () => {
 
 describe("updater worker and verification gate", () => {
   it("runs a CLI updater inside an isolated worktree without leaking parent secrets", async () => {
-    const repo = mkdtempSync(join(tmpdir(), "dnw-upd-repo-"));
-    const stateDir = mkdtempSync(join(tmpdir(), "dnw-upd-state-"));
-    const runsDir = mkdtempSync(join(tmpdir(), "dnw-upd-runs-"));
+    const repo = mkdtempSync(join(tmpdir(), "driftwatch-upd-repo-"));
+    const stateDir = mkdtempSync(join(tmpdir(), "driftwatch-upd-state-"));
+    const runsDir = mkdtempSync(join(tmpdir(), "driftwatch-upd-runs-"));
     const fakeCli = join(stateDir, "fake-tirion.mjs");
     const secretMarker = "SUPER_SECRET_DO_NOT_LEAK_12345";
     process.env.TEST_PARENT_SECRET = secretMarker;

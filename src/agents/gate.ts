@@ -7,7 +7,7 @@ import { commitWorktreeChanges } from "../git-worktree.js";
 import { redactSecrets } from "../logger.js";
 import { checkSonarQualityGate, type SonarCheckOptions } from "../sonarqube.js";
 import type {
-  NightWatchConfig,
+  DriftWatchConfig,
   PackageCandidate,
   PrGateResult,
   SonarGateResult,
@@ -111,7 +111,7 @@ function buildPrBody(
   sonar: SonarGateResult
 ): string {
   return [
-    `## Dependency Night Watch Update`,
+    `## DriftWatch Update`,
     "",
     `- **Package:** \`${candidate.name}\` (${candidate.currentVersion} -> ${candidate.targetVersion})`,
     `- **Reason:** ${candidate.isVulnerable ? `Security advisory (${candidate.severity ?? "unknown"}): ${candidate.advisoryTitle ?? "vulnerable"}` : `Outdated (${candidate.bumpType} bump)`}`,
@@ -140,7 +140,7 @@ function evaluateSonarGatePolicy(
 }
 
 export interface RunGateOptions {
-  readonly config: NightWatchConfig;
+  readonly config: DriftWatchConfig;
   readonly runId: string;
   readonly candidate: PackageCandidate;
   readonly updater: UpdaterResult;

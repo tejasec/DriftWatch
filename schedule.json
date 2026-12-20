@@ -1,5 +1,5 @@
 {
-  "scheduleId": "dependency-night-watch",
+  "scheduleId": "driftwatch",
   "taskId": "nightly-dependency-scan",
   "cadence": "interval",
   "intervalMs": 3600000,

@@ -33,7 +33,7 @@ export type PackageOutcomeStatus =
 
 export type SeverityLevel = "info" | "low" | "moderate" | "high" | "critical";
 
-export interface NightWatchConfig {
+export interface DriftWatchConfig {
   readonly targetRepoPath: string;
   readonly prMode: PrMode;
   readonly githubBaseBranch: string;
