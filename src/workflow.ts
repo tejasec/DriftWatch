@@ -1006,8 +1006,8 @@ export async function runDriftWatchWorkflow(input: RunWorkflowInput): Promise<Ru
   const runner = new AgentWorkflowRunner({
     runtime,
     agents: [createReporterAgentSpec(model)],
-    onEvent: (event) => {
-      deps.onEventHook?.(event);
+    onEvent: async (event) => {
+      await deps.onEventHook?.(event);
       if (event.kind === "workflow.checkpointed" && event.checkpoint) {
         saveCheckpointAtomic(config.stateDir, runId, {
           workflowRunId: event.workflowRunId,

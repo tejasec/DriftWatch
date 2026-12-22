@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { writeJsonAtomic } from "./checkpoint.js";
 import { trimChar } from "./config.js";
+import { resolveExecutable } from "./exec.js";
 import type { DueEpochDecision, ScheduleConfig } from "./types.js";
 
 const DEFAULT_SCHEDULE: ScheduleConfig = {
@@ -93,12 +94,14 @@ export function buildRunId(epochId: string): string {
 export function triggerOmegaDurableDueRun(
   cwd: string,
   schedulePath: string,
-  agentSpecPath = "omega.agent.json"
+  agentSpecPath = "omega.agent.json",
+  omegaBin: string = process.env.OMEGA_BIN?.trim() || "omega"
 ): { readonly ok: boolean; readonly output: string } {
   const runStore = join(".omega", "runs.sqlite");
   try {
+    const resolvedOmega = resolveExecutable(omegaBin);
     const stdout = execFileSync(
-      "omega",
+      resolvedOmega,
       [
         "durable-task",
         "due-run",

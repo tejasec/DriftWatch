@@ -10,6 +10,7 @@ import {
 } from "@future-agi/omega-core";
 import { readCheckpoint } from "./checkpoint.js";
 import { loadConfig } from "./config.js";
+import { resolveExecutable } from "./exec.js";
 import { triggerOmegaDurableDueRun } from "./scheduler.js";
 import { runDriftWatchWorkflow } from "./workflow.js";
 
@@ -26,8 +27,9 @@ function countEffects(effectsPath: string, key: string): number {
 }
 
 function initDemoRepo(repoDir: string): void {
+  const gitBin = resolveExecutable("git");
   mkdirSync(repoDir, { recursive: true });
-  execFileSync("git", ["init", "-b", "main"], { cwd: repoDir });
+  execFileSync(gitBin, ["init", "-b", "main"], { cwd: repoDir });
   writeFileSync(
     join(repoDir, "package.json"),
     JSON.stringify(
@@ -40,9 +42,9 @@ function initDemoRepo(repoDir: string): void {
       2
     )
   );
-  execFileSync("git", ["add", "."], { cwd: repoDir });
+  execFileSync(gitBin, ["add", "."], { cwd: repoDir });
   execFileSync(
-    "git",
+    gitBin,
     ["-c", "user.name=Demo", "-c", "user.email=demo@example.com", "commit", "-m", "init"],
     { cwd: repoDir }
   );
