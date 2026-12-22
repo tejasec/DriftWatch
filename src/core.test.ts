@@ -10,6 +10,7 @@ import {
   stripTrailingChar,
   trimChar,
 } from "./config.js";
+import { resolveExecutable } from "./exec.js";
 import { createRunLogger, redactSecrets } from "./logger.js";
 import {
   saveCheckpointAtomic,
@@ -82,6 +83,25 @@ describe("config", () => {
     assert.equal(trimChar("----", "-"), "");
     assert.equal(trimChar("plain", "-"), "plain");
     assert.equal(trimChar("abc", ""), "abc");
+  });
+});
+
+describe("resolveExecutable", () => {
+  it("returns absolute paths unchanged", () => {
+    assert.equal(resolveExecutable(process.execPath), process.execPath);
+  });
+
+  it("resolves known system binaries from trusted directories", () => {
+    const resolvedGit = resolveExecutable("git");
+    assert.ok(resolvedGit.startsWith("/"));
+    assert.ok(resolvedGit.endsWith("/git"));
+  });
+
+  it("throws a clear error when executable is missing", () => {
+    assert.throws(
+      () => resolveExecutable("driftwatch-definitely-not-installed-binary"),
+      /not found in trusted directories/
+    );
   });
 });
 

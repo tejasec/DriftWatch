@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import { resolveExecutable } from "../exec.js";
 import type { DriftWatchMemory } from "../memory.js";
 import type {
   PackageCandidate,
@@ -56,7 +57,7 @@ export type NpmRunner = (args: readonly string[], cwd: string) => Promise<Comman
 
 async function defaultNpmRunner(args: readonly string[], cwd: string): Promise<CommandOutput> {
   try {
-    const { stdout, stderr } = await execFileAsync("npm", [...args], {
+    const { stdout, stderr } = await execFileAsync(resolveExecutable("npm"), [...args], {
       cwd,
       encoding: "utf8",
       timeout: 60_000,

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { writeJsonAtomic } from "../checkpoint.js";
 import { sanitizeSlug } from "../config.js";
+import { resolveExecutable } from "../exec.js";
 import { commitWorktreeChanges } from "../git-worktree.js";
 import { redactSecrets } from "../logger.js";
 import { checkSonarQualityGate, type SonarCheckOptions } from "../sonarqube.js";
@@ -48,7 +49,7 @@ async function defaultTestRunner(command: string, cwd: string): Promise<ExecComm
   const { bin, args } = splitCommand(command);
   const started = Date.now();
   try {
-    const { stdout, stderr } = await execFileAsync(bin, args, {
+    const { stdout, stderr } = await execFileAsync(resolveExecutable(bin), args, {
       cwd,
       encoding: "utf8",
       timeout: 300_000,
@@ -76,13 +77,13 @@ async function defaultGithubPrCreator(input: {
   readonly title: string;
   readonly body: string;
 }): Promise<string> {
-  await execFileAsync("git", ["push", "-u", "origin", input.branchName], {
+  await execFileAsync(resolveExecutable("git"), ["push", "-u", "origin", input.branchName], {
     cwd: input.worktreePath,
     encoding: "utf8",
     timeout: 60_000,
   });
   const { stdout } = await execFileAsync(
-    "gh",
+    resolveExecutable("gh"),
     [
       "pr",
       "create",

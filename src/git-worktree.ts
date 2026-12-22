@@ -3,6 +3,7 @@ import { existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { promisify } from "node:util";
 import { ensureWithinDir, sanitizeSlug } from "./config.js";
+import { resolveExecutable } from "./exec.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -16,7 +17,7 @@ async function runGit(
   args: readonly string[],
   preserveLeading = false
 ): Promise<GitCommandResult> {
-  const { stdout, stderr } = await execFileAsync("git", [...args], {
+  const { stdout, stderr } = await execFileAsync(resolveExecutable("git"), [...args], {
     cwd,
     encoding: "utf8",
     timeout: 60_000,
