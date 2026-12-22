@@ -1,6 +1,53 @@
 {
   "id": "driftwatch",
   "name": "DriftWatch",
+  "description": "Overnight dependency updater and SonarQube open-issue auto-fixer powered by Omega workflows, headless Tirion in isolated git worktrees, fail-closed test and SonarQube gating, and an honest Morning Report.",
   "instructions": "Coordinate overnight dependency checks: scan outdated and vulnerable packages, delegate isolated updates to headless Tirion, verify tests and SonarQube quality gate before staging or opening PRs, and write an honest Morning Report.",
-  "model": "echo"
+  "model": "echo",
+  "tools": [
+    "scan_dependencies",
+    "apply_updates",
+    "verify_and_gate",
+    "scan_sonar_issues",
+    "fix_sonar_issues",
+    "write_morning_report"
+  ],
+  "memory": {
+    "enabled": true,
+    "scopes": [
+      "workspace"
+    ],
+    "kinds": [
+      "semantic",
+      "episodic"
+    ],
+    "tags": [
+      "driftwatch",
+      "cooldown",
+      "pr-dedupe"
+    ]
+  },
+  "sandbox": {
+    "mode": "local",
+    "root": "state/worktrees",
+    "inheritEnv": false
+  },
+  "guardrails": [
+    {
+      "id": "no-secrets",
+      "description": "Never reveal or inherit parent credentials (SONAR_TOKEN, GITHUB_TOKEN, LLM API keys).",
+      "severity": "block",
+      "builtin": "secrets"
+    },
+    {
+      "id": "preserve-user-work",
+      "description": "Perform all edits in isolated git worktrees; never mutate the target repo's main working tree.",
+      "severity": "warn"
+    },
+    {
+      "id": "test-before-finish",
+      "description": "Fail-closed gate requiring passing target tests and SonarQube quality gate before staging or opening any PR.",
+      "severity": "warn"
+    }
+  ]
 }

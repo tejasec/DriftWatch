@@ -51,20 +51,40 @@ function parseUpdatePolicy(raw: string | undefined): UpdatePolicy {
   return candidate;
 }
 
+export function stripTrailingChar(value: string, char: string): string {
+  if (char.length === 0) return value;
+  let end = value.length;
+  while (end > 0 && value[end - 1] === char) {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
+export function trimChar(value: string, char: string): string {
+  if (char.length === 0) return value;
+  let start = 0;
+  let end = value.length;
+  while (start < end && value[start] === char) {
+    start += 1;
+  }
+  while (end > start && value[end - 1] === char) {
+    end -= 1;
+  }
+  return value.slice(start, end);
+}
+
 function normalizeUrlBase(raw: string | undefined, fallback: string): string {
   const value = (raw ?? fallback).trim();
   const parsed = new URL(value);
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
     throw new Error(`Invalid URL protocol for "${value}". Expected http or https.`);
   }
-  return value.replace(/\/+$/, "");
+  return stripTrailingChar(value, "/");
 }
 
 export function sanitizeSlug(value: string): string {
-  const slug = value
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9]+/g, "-")
-    .replaceAll(/^-+|-+$/g, "");
+  const replaced = value.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
+  const slug = trimChar(replaced, "-");
   return slug || "item";
 }
 

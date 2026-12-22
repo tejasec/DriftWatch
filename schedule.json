@@ -3,5 +3,5 @@
   "taskId": "nightly-dependency-scan",
   "cadence": "interval",
   "intervalMs": 3600000,
-  "lastRunAt": "2026-12-19T00:00:00.000Z"
+  "lastRunAt": "2026-12-22T09:22:35.542Z"
 }

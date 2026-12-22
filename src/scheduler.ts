@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { writeJsonAtomic } from "./checkpoint.js";
+import { trimChar } from "./config.js";
 import type { DueEpochDecision, ScheduleConfig } from "./types.js";
 
 const DEFAULT_SCHEDULE: ScheduleConfig = {
@@ -85,7 +86,7 @@ export function advanceScheduleAfterSuccess(
 }
 
 export function buildRunId(epochId: string): string {
-  const clean = epochId.replaceAll(/[^a-zA-Z0-9_-]+/g, "-").replaceAll(/^-+|-+$/g, "");
+  const clean = trimChar(epochId.replaceAll(/[^a-zA-Z0-9_-]+/g, "-"), "-");
   return clean.slice(0, 72) || `run-${Date.now()}`;
 }
 

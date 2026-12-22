@@ -73,6 +73,16 @@ npm run recover
 npm run schedule:tick
 ```
 
+### 6-Hour Unattended Shift Setup
+
+1. **Target a dedicated repository:** Set `TARGET_REPO_PATH` in `.env` to a real git repository you own (not `fixtures/sample-target`), and set `SONAR_PROJECT_KEY` in `.env` to that *target* repository's SonarQube Cloud project key (not DriftWatch's own `tejasec_NSP`) so `fetchOpenSonarIssues()` and quality gate checks operate on `TARGET_REPO_PATH`.
+2. **Pace the shift across hourly cycles:** Keep `MAX_UPDATES_PER_RUN=1`, `MAX_SONAR_ISSUES_PER_RUN=1`, and `RUN_INTERVAL_MS=3600000` (1 hour) so work spreads cleanly over 6+ cycles.
+3. **Reset `schedule.json` before starting:** Set `lastRunAt` in `schedule.json` to roughly **1 hour before the current UTC time** (ISO-8601) with `"intervalMs": 3600000` so Cycle 1 fires immediately when you start `npm run watch` instead of replaying old catch-up epochs.
+   ```bash
+   node -e "const fs=require('node:fs'); const d=JSON.parse(fs.readFileSync('schedule.json','utf8')); d.intervalMs=3600000; d.lastRunAt=new Date(Date.now()-3600000).toISOString(); fs.writeFileSync('schedule.json', JSON.stringify(d,null,2)+'\n');"
+   npm run watch
+   ```
+
 ## Crash Recovery & Logs
 
 - **Checkpoints**: Saved atomically (`*.tmp` + `renameSync`) after every workflow superstep to `state/checkpoints/<runId>.json` and logged to `runs/<runId>/checkpoints.jsonl`.

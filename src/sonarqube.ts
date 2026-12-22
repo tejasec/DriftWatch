@@ -1,4 +1,5 @@
 import { isAbsolute, normalize } from "node:path";
+import { stripTrailingChar } from "./config.js";
 import type { SonarCondition, SonarGateResult, SonarIssue } from "./types.js";
 
 export interface SonarCheckOptions {
@@ -45,7 +46,7 @@ function skippedResult(hostUrl: string, projectKey: string, detail: string): Son
 }
 
 function buildStatusUrl(hostUrl: string, projectKey: string, branch?: string): URL {
-  const cleanHost = hostUrl.replace(/\/+$/, "");
+  const cleanHost = stripTrailingChar(hostUrl, "/");
   const url = new URL(`${cleanHost}/api/qualitygates/project_status`);
   url.searchParams.set("projectKey", projectKey);
   if (branch) {
@@ -193,7 +194,7 @@ function extractSafeFilePath(component: string | undefined): string | null {
 }
 
 function buildIssuesSearchUrl(options: SonarIssuesFetchOptions): URL {
-  const cleanHost = options.hostUrl.replace(/\/+$/, "");
+  const cleanHost = stripTrailingChar(options.hostUrl, "/");
   const url = new URL(`${cleanHost}/api/issues/search`);
   url.searchParams.set("componentKeys", options.projectKey);
   url.searchParams.set("resolved", "false");

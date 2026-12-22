@@ -3,7 +3,13 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadConfig, sanitizeSlug, ensureWithinDir } from "./config.js";
+import {
+  loadConfig,
+  sanitizeSlug,
+  ensureWithinDir,
+  stripTrailingChar,
+  trimChar,
+} from "./config.js";
 import { createRunLogger, redactSecrets } from "./logger.js";
 import {
   saveCheckpointAtomic,
@@ -63,6 +69,19 @@ describe("config", () => {
     assert.throws(() => loadConfig({ PR_MODE: "force-push" }, []));
     assert.throws(() => ensureWithinDir("/tmp/base", "/etc/passwd"));
     assert.equal(sanitizeSlug("@scope/pkg@1.2.3"), "scope-pkg-1-2-3");
+  });
+
+  it("strips trailing and bounding characters in linear time", () => {
+    assert.equal(stripTrailingChar("https://sonarcloud.io///", "/"), "https://sonarcloud.io");
+    assert.equal(stripTrailingChar("https://sonarcloud.io", "/"), "https://sonarcloud.io");
+    assert.equal(stripTrailingChar("///", "/"), "");
+    assert.equal(stripTrailingChar("abc", ""), "abc");
+
+    assert.equal(trimChar("---hello-world---", "-"), "hello-world");
+    assert.equal(trimChar("///a/b///", "/"), "a/b");
+    assert.equal(trimChar("----", "-"), "");
+    assert.equal(trimChar("plain", "-"), "plain");
+    assert.equal(trimChar("abc", ""), "abc");
   });
 });
 
