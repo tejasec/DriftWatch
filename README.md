@@ -37,13 +37,14 @@ Edit `.env` for your target repository:
 TARGET_REPO_PATH=/path/to/your/target-git-repo
 PR_MODE=stage
 UPDATE_POLICY=security-and-minor
-SONAR_HOST_URL=https://sonarqube.us   # or https://sonarcloud.io
-SONAR_PROJECT_KEY=your-project-key
+SONAR_HOST_URL=https://sonarcloud.io   # or https://sonarqube.us for US region
+SONAR_PROJECT_KEY=your-target-project-key
 SONAR_TOKEN=your-sonarqube-token
 ALLOW_SONAR_SKIP=false
 MAX_GATE_HEAL_ATTEMPTS=1
 ENABLE_SONAR_ISSUE_FIXER=true
-MAX_SONAR_ISSUES_PER_RUN=2
+MAX_SONAR_ISSUES_PER_RUN=1
+MAX_UPDATES_PER_RUN=1
 ```
 
 > Never commit `.env` or paste tokens into `runs/` logs. Parent secrets (`SONAR_TOKEN`, `GITHUB_TOKEN`, LLM API keys) are redacted from logs and withheld from Tirion's `LocalSandbox` (`inheritEnv: false`).
@@ -102,11 +103,16 @@ npm test
 npm run test:coverage
 ```
 
-`npm run test:coverage` outputs `coverage/lcov.info`, referenced by `sonar-project.properties` and `.github/workflows/sonar.yml`. Add `SONAR_TOKEN` as a repository secret and `SONAR_PROJECT_KEY`, `SONAR_ORGANIZATION`, and `SONAR_HOST_URL` (default `https://sonarqube.us`) as repository variables to keep the SonarQube Cloud quality gate green on `main`.
+`npm run test:coverage` outputs `coverage/lcov.info`, referenced by `sonar-project.properties` and `.github/workflows/sonar.yml`. Add `SONAR_TOKEN` as a repository secret and `SONAR_PROJECT_KEY`, `SONAR_ORGANIZATION`, and `SONAR_HOST_URL` (default `https://sonarcloud.io` in `sonar.yml`) as repository variables to keep the SonarQube Cloud quality gate green on `main`.
 
 ## Sample Fixture
 
 `fixtures/sample-target/` contains a minimal Node.js package (without a nested `.git` directory) for documentation and test setup. Point `TARGET_REPO_PATH` at any real git repository with a `package.json` for live overnight runs.
+
+## AI Tools Used
+
+- **Tirion** (Sonar) — Used both during development/quality verification and at runtime in headless mode (`tirion --prompt -`) as the Updater Worker inside isolated git worktrees.
+- **Antigravity (Gemini)** — Used alongside Tirion for architecture planning, TypeScript implementation, SonarQube issue remediation, unit/crash-recovery tests, documentation, and pre-submission audits.
 
 ## Honest Limits
 

@@ -7,6 +7,7 @@ coverage/
 state/
 .omega/
 *.log
+!runs/*.log
 !runs/**/*.log
 npm-debug.log*
 .DS_Store
