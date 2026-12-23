@@ -1,0 +1,15 @@
+{
+  "runId": "driftwatch-2026-12-23T07-53-52-777Z",
+  "stagedAt": "2026-12-23T07:55:15.847Z",
+  "packageName": "lodash",
+  "currentVersion": "4.17.20",
+  "targetVersion": "4.18.1",
+  "branchName": "driftwatch/lodash-4-18-1",
+  "baseBranch": "main",
+  "commitSha": "f551ab4",
+  "title": "chore(deps): bump lodash to 4.18.1",
+  "body": "## DriftWatch Update\n\n- **Package:** `lodash` (4.17.20 -> 4.18.1)\n- **Reason:** Security advisory (high): Command Injection in lodash\n- **Tirion Session:** `driftwatch-driftwatch-2026-12-23t07-53-52-777z-lodash`\n- **Tests:** PASS\n- **SonarQube Quality Gate:** PASS — Quality gate passed.\n\n### Tirion Summary\n{\"schema_version\":1,\"session_id\":\"sess_3346cdb16d581972\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"I have successfully updated the npm package `lodash` from `\\\"4.17.20\\\"` to `\\\"4.18.1\\\"` (along with its lockfile entry).\\n\\n### Summary of Changes:\\n- **Files Changed:**\\n  - `package.json`: Updated `lodash` dependency version to `4.18.1`.\\n  - `package-lock.json`: Updated `lodash` version and integrity checksums automatically.\\n- **Test Results:**\\n  - Ran the repository test suite (`npm test`), covering all 27 tests across 5 suites (`inventory`, `orders`, `pricing`, `reports`, `utils`).\\n  - **Result:** All 27 tests passed successfully (`pass 27`, `fail 0`).\",\"stop_reason\":\"end_turn\",\"tools\":{\"calls\":10,\"successes\":9,\"errors\":1,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_approved\":2,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"google\",\"provider_profile\":\"google\",\"model\":\"gemini-2.5-flash\",\"pricing\":{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false},\"reference_input_usd_micros_per_mtok\":300000,\"reference_output_usd_micros_per_mtok\":2500000,\"usd_origin\":\"",
+  "sonarStatus": "PASS",
+  "testsPassed": true,
+  "tirionSessionId": "driftwatch-driftwatch-2026-12-23t07-53-52-777z-lodash"
+}

@@ -1,0 +1,15 @@
+{
+  "runId": "driftwatch-2026-12-23T10-53-52-777Z",
+  "stagedAt": "2026-12-23T10:54:16.402Z",
+  "packageName": "dayjs",
+  "currentVersion": "1.10.7",
+  "targetVersion": "1.11.23",
+  "branchName": "driftwatch/dayjs-1-11-23",
+  "baseBranch": "main",
+  "commitSha": "20abff5",
+  "title": "chore(deps): bump dayjs to 1.11.23",
+  "body": "## DriftWatch Update\n\n- **Package:** `dayjs` (1.10.7 -> 1.11.23)\n- **Reason:** Outdated (minor bump)\n- **Tirion Session:** `driftwatch-driftwatch-2026-12-23t10-53-52-777z-dayjs`\n- **Tests:** PASS\n- **SonarQube Quality Gate:** PASS — Quality gate passed.\n\n### Tirion Summary\n{\"schema_version\":1,\"session_id\":\"sess_1f979f3b6d1c2f4c\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"### Summary of Changes\\n\\n- **Files Changed**:\\n  - `package.json`: Updated `dayjs` dependency version from `\\\"1.10.7\\\"` to `\\\"1.11.23\\\"`.\\n  - `package-lock.json`: Updated lockfile metadata and resolved version for `dayjs` to `1.11.23`.\\n  - `README.md`: Updated documented dependency version for `dayjs` to `1.11.23`.\\n\\n- **Test Results**:\\n  - Ran the complete repository test suite (`npm test`), verifying all 27 unit tests across all 5 test suites (`inventory`, `orders`, `pricing`, `reports`, and `utils`) passed successfully with 0 failures.\",\"stop_reason\":\"end_turn\",\"tools\":{\"calls\":10,\"successes\":10,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_approved\":2,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"google\",\"provider_profile\":\"google\",\"model\":\"gemini-2.5-flash\",\"pricing\":{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false},\"reference_input_usd_micros_per_mtok\":300000,\"reference_output_usd_micros_per_mtok\":2500000,\"usd_origin\":\"local_estimate\",",
+  "sonarStatus": "PASS",
+  "testsPassed": true,
+  "tirionSessionId": "driftwatch-driftwatch-2026-12-23t10-53-52-777z-dayjs"
+}

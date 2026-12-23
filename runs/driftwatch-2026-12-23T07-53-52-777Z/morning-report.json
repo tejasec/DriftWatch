@@ -1,0 +1,124 @@
+{
+  "runId": "driftwatch-2026-12-23T07-53-52-777Z",
+  "epochId": "driftwatch-2026-12-23T07-53-52-777Z",
+  "generatedAt": "2026-12-23T07:55:16.443Z",
+  "startedAt": "2026-12-23T07:54:15.377Z",
+  "targetRepoPath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/driftwatch-demo-target",
+  "durationMs": 61066,
+  "status": "succeeded",
+  "resumeCount": 0,
+  "crashNotes": [],
+  "counts": {
+    "totalOutdated": 7,
+    "totalVulnerable": 5,
+    "candidatesQueued": 1,
+    "updatedAndVerified": 1,
+    "prsOpened": 0,
+    "prsStaged": 1,
+    "failed": 0,
+    "selfHealed": 0,
+    "sonarIssuesFound": 0,
+    "sonarIssuesFixed": 0,
+    "skippedByPolicy": 0,
+    "skippedByMemory": 1
+  },
+  "outcomes": [
+    {
+      "name": "lodash",
+      "currentVersion": "4.17.20",
+      "targetVersion": "4.18.1",
+      "idempotencyKey": "driftwatch-2026-12-23T07-53-52-777Z:lodash@4.18.1",
+      "isVulnerable": true,
+      "severity": "high",
+      "status": "updated_pr_staged",
+      "sessionId": "driftwatch-driftwatch-2026-12-23t07-53-52-777z-lodash",
+      "branchName": "driftwatch/lodash-4-18-1",
+      "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t07-53-52-777z-lodash-4-18-1",
+      "updater": {
+        "packageName": "lodash",
+        "targetVersion": "4.18.1",
+        "sessionId": "driftwatch-driftwatch-2026-12-23t07-53-52-777z-lodash",
+        "branchName": "driftwatch/lodash-4-18-1",
+        "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t07-53-52-777z-lodash-4-18-1",
+        "status": "succeeded",
+        "exitCode": 0,
+        "durationMs": 58658,
+        "summary": "{\"schema_version\":1,\"session_id\":\"sess_3346cdb16d581972\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"I have successfully updated the npm package `lodash` from `\\\"4.17.20\\\"` to `\\\"4.18.1\\\"` (along with its lockfile entry).\\n\\n### Summary of Changes:\\n- **Files Changed:**\\n  - `package.json`: Updated `lodash` dependency version to `4.18.1`.\\n  - `package-lock.json`: Updated `lodash` version and integrity checksums automatically.\\n- **Test Results:**\\n  - Ran the repository test suite (`npm test`), covering all 27 tests across 5 suites (`inventory`, `orders`, `pricing`, `reports`, `utils`).\\n  - **Result:** All 27 tests passed successfully (`pass 27`, `fail 0`).\",\"stop_reason\":\"end_turn\",\"tools\":{\"calls\":10,\"successes\":9,\"errors\":1,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_approved\":2,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"google\",\"provider_profile\":\"google\",\"model\":\"gemini-2.5-flash\",\"pricing\":{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false},\"reference_input_usd_micros_per_mtok\":300000,\"reference_output_usd_micros_per_mtok\":2500000,\"usd_origin\":\"",
+        "stderrPreview": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-2-5-flash.base_model)\ntirion: session sess_3346cdb16d581972\ntool: read_slice, package.json\ntool: shell, npm test\ntool: shell, npm test, failed: exit 1\npermission: shell, allowed once by --allow-network\ntool: shell, npm install\ntool: shell, npm test\ntool: grep, lodash\ntool: grep, lodash\ntool: apply_patch, package.json\npermission: shell, allowed once by --allow-network\ntool: shell, npm install\ntool: shell, npm test\ntool: shell, git status --short\ntirion: completed in 57s, 10 tool calls, 1 file, gemini-2.5-flash, 164,296 input and 543 output tokens, $0.02, session sess_3346cdb16d581972",
+        "changedFiles": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "resumedSession": false
+      },
+      "gate": {
+        "packageName": "lodash",
+        "targetVersion": "4.18.1",
+        "testsPassed": true,
+        "testExitCode": 0,
+        "testDurationMs": 307,
+        "testOutputPreview": "ems (1.496016ms)\n  ✔ buildOrderReport filters by status and date and computes review queue metadata (4.806105ms)\n✔ reports (9.091004ms)\n▶ utils\n  ✔ generateId returns unique tokens with optional prefix and size (1.02681ms)\n  ✔ generateSku formats uppercase category prefix and 6-char suffix (0.16789ms)\n  ✔ safeParseJson parses valid JSON and returns fallback on invalid or non-string input (0.62873ms)\n  ✔ parseDurationMs handles numbers, duration strings, and fallbacks (0.379695ms)\n  ✔ formatDuration formats valid durations and throws on invalid input (0.395044ms)\n  ✔ isCompatibleSchemaVersion validates semver versions correctly (0.73332ms)\n  ✔ encodeQuery and decodeQuery round-trip structured filter objects (1.252481ms)\n  ✔ parseReportArgs parses CLI flags, aliases, and defaults (1.030748ms)\n✔ utils (6.879483ms)\nℹ tests 27\nℹ suites 5\nℹ pass 27\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 143.618071\n\nnpm notice run driftwatch-demo-target@1.0.0 test\nnpm notice run node --test",
+        "sonar": {
+          "status": "PASS",
+          "projectKey": "tejasec_driftwatch-demo-target",
+          "hostUrl": "https://sonarcloud.io",
+          "conditions": [
+            {
+              "metricKey": "new_reliability_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_security_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_maintainability_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_security_hotspots_reviewed",
+              "status": "OK",
+              "actualValue": "100.0",
+              "errorThreshold": "100"
+            }
+          ],
+          "detail": "Quality gate passed.",
+          "checkedAt": "2026-12-23T07:55:15.831Z"
+        },
+        "gatePassed": true,
+        "prAction": "staged",
+        "prRef": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T07-53-52-777Z-lodash-4-18-1.json",
+        "blockReason": null
+      },
+      "attempts": 1,
+      "healAttempts": 0,
+      "updatedAt": "2026-12-23T07:55:15.848Z",
+      "error": null
+    }
+  ],
+  "prsReady": [
+    {
+      "packageName": "lodash",
+      "targetVersion": "4.18.1",
+      "mode": "staged",
+      "ref": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T07-53-52-777Z-lodash-4-18-1.json",
+      "branchName": "driftwatch/lodash-4-18-1",
+      "sonarStatus": "PASS"
+    }
+  ],
+  "issues": [
+    "Capped updates to 1 of 6 eligible package(s)."
+  ],
+  "memoryHighlights": [
+    "lodash@4.18.1 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T07-53-52-777Z-lodash-4-18-1.json",
+    "minimist@1.2.8 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T06-53-50-348Z-minimist-1-2-8.json"
+  ],
+  "modelUsed": "deterministic-morning-reporter",
+  "summaryText": "Checked 7 outdated and 5 vulnerable package(s). Queued 1, verified 1, fixed 0/0 SonarQube issue(s), opened 0 PR(s), staged 1 draft PR(s), and recorded 0 failure(s)/block(s). Honest issues needing review: 1."
+}

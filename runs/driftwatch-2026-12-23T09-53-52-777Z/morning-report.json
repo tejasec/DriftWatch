@@ -1,0 +1,163 @@
+{
+  "runId": "driftwatch-2026-12-23T09-53-52-777Z",
+  "epochId": "driftwatch-2026-12-23T09-53-52-777Z",
+  "generatedAt": "2026-12-23T09:56:50.865Z",
+  "startedAt": "2026-12-23T09:54:13.045Z",
+  "targetRepoPath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/driftwatch-demo-target",
+  "durationMs": 157820,
+  "status": "partial",
+  "resumeCount": 0,
+  "crashNotes": [],
+  "counts": {
+    "totalOutdated": 7,
+    "totalVulnerable": 5,
+    "candidatesQueued": 1,
+    "updatedAndVerified": 1,
+    "prsOpened": 0,
+    "prsStaged": 1,
+    "failed": 1,
+    "selfHealed": 0,
+    "sonarIssuesFound": 0,
+    "sonarIssuesFixed": 0,
+    "skippedByPolicy": 0,
+    "skippedByMemory": 4
+  },
+  "outcomes": [
+    {
+      "name": "qs",
+      "currentVersion": "6.10.1",
+      "targetVersion": "6.17.2",
+      "idempotencyKey": "driftwatch-2026-12-23T09-53-52-777Z:qs@6.17.2",
+      "isVulnerable": true,
+      "severity": "high",
+      "status": "update_failed",
+      "sessionId": "driftwatch-driftwatch-2026-12-23t09-53-52-777z-qs",
+      "branchName": "driftwatch/qs-6-17-2",
+      "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t09-53-52-777z-qs-6-17-2",
+      "updater": {
+        "packageName": "qs",
+        "targetVersion": "6.17.2",
+        "sessionId": "driftwatch-driftwatch-2026-12-23t09-53-52-777z-qs",
+        "branchName": "driftwatch/qs-6-17-2",
+        "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t09-53-52-777z-qs-6-17-2",
+        "status": "failed",
+        "exitCode": 1,
+        "durationMs": 47110,
+        "summary": "{\"schema_version\":1,\"session_id\":\"sess_bd232fcde3f20353\",\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":13,\"successes\":12,\"errors\":1,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_approved\":2,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"google\",\"provider_profile\":\"google\",\"model\":\"gemini-2.5-flash\",\"pricing\":{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false},\"reference_input_usd_micros_per_mtok\":300000,\"reference_output_usd_micros_per_mtok\":2500000,\"unpriced_reason\":\"the provider returned no token counts or charged amount\",\"accounting_available\":false,\"pin_rate_config_path\":[\"base_model_facts\",\"google:gemini-2.5-flash\"],\"refused_before_tokens\":true}],\"turn\":{\"input_tokens\":240567,\"output_tokens\":397,\"reasoning_output_tokens\":null,\"cached_input_tokens\":196002,\"cache_write_input_tokens\":null,\"estimated_usd_micros\":20225,\"usd_origin\":\"local_estimate\",\"pricing\":[{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false}],\"applied_pricing\":[{\"provider\":\"google\",\"model\":\"gemini-3.5-flash-lite\",\"metadata\":{\"reference_source\":{\"store\":\"disk_cache\",\"url\":\"https:/",
+        "stderrPreview": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-2-5-flash.base_model)\ntirion: session sess_bd232fcde3f20353\ntool: shell, npm test\ntool: shell, npm test, failed: exit 1\npermission: shell, allowed once by --allow-network\ntool: shell, npm install\ntool: shell, npm test\ntool: grep, qs\ntool: read_slice, package.json\ntool: read_slice, README.md\ntool: read_slice, src/utils.js\ntool: grep, qs\ntool: read_slice, tests/utils.test.js\ntool: apply_patch, package.json\npermission: shell, allowed once by --allow-network\ntool: shell, npm install && npm test\ntool: shell, git diff package.json package-lock.json\ntool: shell, git status --short\ntirion: provider retry 1, rate limited, retrying in 23s, You",
+        "changedFiles": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "resumedSession": false
+      },
+      "gate": null,
+      "attempts": 1,
+      "healAttempts": 0,
+      "updatedAt": "2026-12-23T09:55:01.268Z",
+      "error": "Tirion exited with status failed"
+    },
+    {
+      "name": "semver",
+      "currentVersion": "7.3.5",
+      "targetVersion": "7.8.6",
+      "idempotencyKey": "driftwatch-2026-12-23T09-53-52-777Z:semver@7.8.6",
+      "isVulnerable": true,
+      "severity": "high",
+      "status": "updated_pr_staged",
+      "sessionId": "driftwatch-driftwatch-2026-12-23t09-53-52-777z-semver",
+      "branchName": "driftwatch/semver-7-8-6",
+      "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t09-53-52-777z-semver-7-8-6",
+      "updater": {
+        "packageName": "semver",
+        "targetVersion": "7.8.6",
+        "sessionId": "driftwatch-driftwatch-2026-12-23t09-53-52-777z-semver",
+        "branchName": "driftwatch/semver-7-8-6",
+        "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t09-53-52-777z-semver-7-8-6",
+        "status": "succeeded",
+        "exitCode": 0,
+        "durationMs": 47423,
+        "summary": "{\"schema_version\":1,\"session_id\":\"sess_deec2c41fcd360eb\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"Updated `semver` dependency from `7.3.5` to `7.8.6` across `package.json`, `package-lock.json`, and `README.md`.\\n\\n- **Files Changed:** `package.json`, `package-lock.json`, `README.md`\\n- **Test Results:** All 27 tests passed successfully (`npm test`).\",\"stop_reason\":\"end_turn\",\"tools\":{\"calls\":10,\"successes\":9,\"errors\":1,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_approved\":2,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"google\",\"provider_profile\":\"google\",\"model\":\"gemini-2.5-flash\",\"pricing\":{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false},\"reference_input_usd_micros_per_mtok\":300000,\"reference_output_usd_micros_per_mtok\":2500000,\"usd_origin\":\"local_estimate\",\"service_tier\":\"default\",\"accounting_available\":true,\"pin_rate_config_path\":[\"base_model_facts\",\"google:gemini-2.5-flash\"]}],\"turn\":{\"input_tokens\":150288,\"output_tokens\":378,\"reasoning_output_tokens\":null,\"cached_input_tokens\":116641,\"cache_write_input_tokens\":null,\"estimated_usd_micros\":14526,\"",
+        "stderrPreview": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-2-5-flash.base_model)\ntirion: session sess_deec2c41fcd360eb\ntool: read_slice, package.json\ntool: shell, npm test\ntool: shell, npm test, failed: exit 1\npermission: shell, allowed once by --allow-network\ntool: shell, npm install\ntool: shell, npm test\ntool: grep, semver\ntool: apply_patch, package.json\npermission: shell, allowed once by --allow-network\ntool: shell, npm install\ntool: apply_patch, README.md\ntool: shell, npm test\ntool: shell, git status --short\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: completed in 46s, 10 tool calls, 2 files, gemini-2.5-flash, 150,288 input and 378 outp",
+        "changedFiles": [
+          "README.md",
+          "package-lock.json",
+          "package.json"
+        ],
+        "resumedSession": false
+      },
+      "gate": {
+        "packageName": "semver",
+        "targetVersion": "7.8.6",
+        "testsPassed": true,
+        "testExitCode": 0,
+        "testDurationMs": 360,
+        "testOutputPreview": "(1.225305ms)\n  ✔ buildOrderReport filters by status and date and computes review queue metadata (7.987465ms)\n✔ reports (12.20133ms)\n▶ utils\n  ✔ generateId returns unique tokens with optional prefix and size (3.792456ms)\n  ✔ generateSku formats uppercase category prefix and 6-char suffix (0.187455ms)\n  ✔ safeParseJson parses valid JSON and returns fallback on invalid or non-string input (0.725416ms)\n  ✔ parseDurationMs handles numbers, duration strings, and fallbacks (0.434364ms)\n  ✔ formatDuration formats valid durations and throws on invalid input (0.409307ms)\n  ✔ isCompatibleSchemaVersion validates semver versions correctly (0.368289ms)\n  ✔ encodeQuery and decodeQuery round-trip structured filter objects (1.413081ms)\n  ✔ parseReportArgs parses CLI flags, aliases, and defaults (1.054741ms)\n✔ utils (9.780307ms)\nℹ tests 27\nℹ suites 5\nℹ pass 27\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 170.941269\n\nnpm notice run driftwatch-demo-target@1.0.0 test\nnpm notice run node --test",
+        "sonar": {
+          "status": "PASS",
+          "projectKey": "tejasec_driftwatch-demo-target",
+          "hostUrl": "https://sonarcloud.io",
+          "conditions": [
+            {
+              "metricKey": "new_reliability_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_security_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_maintainability_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_security_hotspots_reviewed",
+              "status": "OK",
+              "actualValue": "100.0",
+              "errorThreshold": "100"
+            }
+          ],
+          "detail": "Quality gate passed.",
+          "checkedAt": "2026-12-23T09:56:50.456Z"
+        },
+        "gatePassed": true,
+        "prAction": "staged",
+        "prRef": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T09-53-52-777Z-semver-7-8-6.json",
+        "blockReason": null
+      },
+      "attempts": 1,
+      "healAttempts": 0,
+      "updatedAt": "2026-12-23T09:56:50.480Z",
+      "error": null
+    }
+  ],
+  "prsReady": [
+    {
+      "packageName": "semver",
+      "targetVersion": "7.8.6",
+      "mode": "staged",
+      "ref": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T09-53-52-777Z-semver-7-8-6.json",
+      "branchName": "driftwatch/semver-7-8-6",
+      "sonarStatus": "PASS"
+    }
+  ],
+  "issues": [
+    "qs@6.17.2: Tirion exited with status failed",
+    "Capped updates to 1 of 3 eligible package(s)."
+  ],
+  "memoryHighlights": [
+    "semver@7.8.6 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T09-53-52-777Z-semver-7-8-6.json",
+    "qs@6.17.2 => update_failed: Tirion exited with status failed",
+    "nanoid@3.3.20 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T08-53-52-777Z-nanoid-3-3-20.json",
+    "lodash@4.18.1 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T07-53-52-777Z-lodash-4-18-1.json",
+    "minimist@1.2.8 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T06-53-50-348Z-minimist-1-2-8.json"
+  ],
+  "modelUsed": "deterministic-morning-reporter",
+  "summaryText": "Checked 7 outdated and 5 vulnerable package(s). Queued 1, verified 1, fixed 0/0 SonarQube issue(s), opened 0 PR(s), staged 1 draft PR(s), and recorded 1 failure(s)/block(s). Honest issues needing review: 2."
+}

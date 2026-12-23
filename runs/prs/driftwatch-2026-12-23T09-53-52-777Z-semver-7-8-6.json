@@ -1,0 +1,15 @@
+{
+  "runId": "driftwatch-2026-12-23T09-53-52-777Z",
+  "stagedAt": "2026-12-23T09:56:50.479Z",
+  "packageName": "semver",
+  "currentVersion": "7.3.5",
+  "targetVersion": "7.8.6",
+  "branchName": "driftwatch/semver-7-8-6",
+  "baseBranch": "main",
+  "commitSha": "687e5ce",
+  "title": "chore(deps): bump semver to 7.8.6",
+  "body": "## DriftWatch Update\n\n- **Package:** `semver` (7.3.5 -> 7.8.6)\n- **Reason:** Security advisory (high): semver vulnerable to Regular Expression Denial of Service\n- **Tirion Session:** `driftwatch-driftwatch-2026-12-23t09-53-52-777z-semver`\n- **Tests:** PASS\n- **SonarQube Quality Gate:** PASS — Quality gate passed.\n\n### Tirion Summary\n{\"schema_version\":1,\"session_id\":\"sess_deec2c41fcd360eb\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"Updated `semver` dependency from `7.3.5` to `7.8.6` across `package.json`, `package-lock.json`, and `README.md`.\\n\\n- **Files Changed:** `package.json`, `package-lock.json`, `README.md`\\n- **Test Results:** All 27 tests passed successfully (`npm test`).\",\"stop_reason\":\"end_turn\",\"tools\":{\"calls\":10,\"successes\":9,\"errors\":1,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_approved\":2,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"google\",\"provider_profile\":\"google\",\"model\":\"gemini-2.5-flash\",\"pricing\":{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false},\"reference_input_usd_micros_per_mtok\":300000,\"reference_output_usd_micros_per_mtok\":2500000,\"usd_origin\":\"local_estimate\",\"service_tier\":\"default\",\"accounting_available\":true,\"pin_rate_config_path\":[\"base_model_facts\",\"google:gemini-2.5-flash\"]}],\"turn\":{\"input_tokens\":150288,\"output_tokens\":378,\"reasoning_output_tokens\":null,\"cached_input_tokens\":116641,\"cache_write_input_tokens\":null,\"estimated_usd_micros\":14526,\"",
+  "sonarStatus": "PASS",
+  "testsPassed": true,
+  "tirionSessionId": "driftwatch-driftwatch-2026-12-23t09-53-52-777z-semver"
+}

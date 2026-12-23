@@ -1,0 +1,125 @@
+{
+  "runId": "driftwatch-2026-12-23T11-53-52-777Z",
+  "epochId": "driftwatch-2026-12-23T11-53-52-777Z",
+  "generatedAt": "2026-12-23T11:54:43.788Z",
+  "startedAt": "2026-12-23T11:54:22.415Z",
+  "targetRepoPath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/driftwatch-demo-target",
+  "durationMs": 21373,
+  "status": "succeeded",
+  "resumeCount": 0,
+  "crashNotes": [],
+  "counts": {
+    "totalOutdated": 7,
+    "totalVulnerable": 5,
+    "candidatesQueued": 1,
+    "updatedAndVerified": 1,
+    "prsOpened": 0,
+    "prsStaged": 1,
+    "failed": 0,
+    "selfHealed": 0,
+    "sonarIssuesFound": 0,
+    "sonarIssuesFixed": 0,
+    "skippedByPolicy": 0,
+    "skippedByMemory": 6
+  },
+  "outcomes": [
+    {
+      "name": "ms",
+      "currentVersion": "2.1.2",
+      "targetVersion": "2.1.3",
+      "idempotencyKey": "driftwatch-2026-12-23T11-53-52-777Z:ms@2.1.3",
+      "isVulnerable": false,
+      "severity": null,
+      "status": "updated_pr_staged",
+      "sessionId": "driftwatch-driftwatch-2026-12-23t11-53-52-777z-ms",
+      "branchName": "driftwatch/ms-2-1-3",
+      "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t11-53-52-777z-ms-2-1-3",
+      "updater": {
+        "packageName": "ms",
+        "targetVersion": "2.1.3",
+        "sessionId": "driftwatch-driftwatch-2026-12-23t11-53-52-777z-ms",
+        "branchName": "driftwatch/ms-2-1-3",
+        "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t11-53-52-777z-ms-2-1-3",
+        "status": "succeeded",
+        "exitCode": 0,
+        "durationMs": 18665,
+        "summary": "{\"schema_version\":1,\"session_id\":\"sess_a619888862abf4ab\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"I have updated the npm package `ms` from `2.1.2` to `2.1.3` (updating `package.json` and documentation in `README.md`).\\n\\n### Summary of Changes:\\n- **Files Changed:**\\n  - `package.json`: Updated `\\\"ms\\\": \\\"2.1.2\\\"` to `\\\"ms\\\": \\\"2.1.3\\\"`.\\n  - `README.md`: Updated the seeded dependency entry for `ms` from `2.1.2` to `2.1.3`.\\n- **Test Results:**\\n  - Ran `npm test` successfully: all 27 tests across all 5 test suites passed cleanly (`pass 27`, `fail 0`).\",\"stop_reason\":\"end_turn\",\"tools\":{\"calls\":12,\"successes\":12,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_approved\":1,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"google\",\"provider_profile\":\"google\",\"model\":\"gemini-2.5-flash\",\"pricing\":{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false},\"reference_input_usd_micros_per_mtok\":300000,\"reference_output_usd_micros_per_mtok\":2500000,\"usd_origin\":\"local_estimate\",\"service_tier\":\"default\",\"accounting_available\":true,\"pin_rate_config_path\":[\"base_model_",
+        "stderrPreview": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-2-5-flash.base_model)\ntirion: session sess_a619888862abf4ab\npermission: shell, allowed once by --allow-network\ntool: shell, npm install\ntool: shell, npm test\ntool: grep, ms\ntool: read_slice, package.json\ntool: read_slice, src/utils.js\ntool: apply_patch, package.json\ntool: shell, npm test\ntool: shell, git status --short\ntool: read_slice, README.md\ntool: apply_patch, README.md\ntool: shell, npm test\ntool: shell, git diff\ntirion: completed in 16s, 12 tool calls, 3 files, gemini-2.5-flash, 177,238 input and 513 output tokens, $0.02, session sess_a619888862abf4ab",
+        "changedFiles": [
+          "README.md",
+          "package.json"
+        ],
+        "resumedSession": false
+      },
+      "gate": {
+        "packageName": "ms",
+        "targetVersion": "2.1.3",
+        "testsPassed": true,
+        "testExitCode": 0,
+        "testDurationMs": 362,
+        "testOutputPreview": "5.226168ms)\n  ✔ buildOrderReport filters by status and date and computes review queue metadata (6.062216ms)\n✔ reports (15.462695ms)\n▶ utils\n  ✔ generateId returns unique tokens with optional prefix and size (1.844134ms)\n  ✔ generateSku formats uppercase category prefix and 6-char suffix (0.37347ms)\n  ✔ safeParseJson parses valid JSON and returns fallback on invalid or non-string input (0.966927ms)\n  ✔ parseDurationMs handles numbers, duration strings, and fallbacks (0.503617ms)\n  ✔ formatDuration formats valid durations and throws on invalid input (1.384149ms)\n  ✔ isCompatibleSchemaVersion validates semver versions correctly (1.286835ms)\n  ✔ encodeQuery and decodeQuery round-trip structured filter objects (2.153942ms)\n  ✔ parseReportArgs parses CLI flags, aliases, and defaults (1.743863ms)\n✔ utils (14.278085ms)\nℹ tests 27\nℹ suites 5\nℹ pass 27\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 185.852422\n\nnpm notice run driftwatch-demo-target@1.0.0 test\nnpm notice run node --test",
+        "sonar": {
+          "status": "PASS",
+          "projectKey": "tejasec_driftwatch-demo-target",
+          "hostUrl": "https://sonarcloud.io",
+          "conditions": [
+            {
+              "metricKey": "new_reliability_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_security_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_maintainability_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_security_hotspots_reviewed",
+              "status": "OK",
+              "actualValue": "100.0",
+              "errorThreshold": "100"
+            }
+          ],
+          "detail": "Quality gate passed.",
+          "checkedAt": "2026-12-23T11:54:42.815Z"
+        },
+        "gatePassed": true,
+        "prAction": "staged",
+        "prRef": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T11-53-52-777Z-ms-2-1-3.json",
+        "blockReason": null
+      },
+      "attempts": 1,
+      "healAttempts": 0,
+      "updatedAt": "2026-12-23T11:54:42.832Z",
+      "error": null
+    }
+  ],
+  "prsReady": [
+    {
+      "packageName": "ms",
+      "targetVersion": "2.1.3",
+      "mode": "staged",
+      "ref": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T11-53-52-777Z-ms-2-1-3.json",
+      "branchName": "driftwatch/ms-2-1-3",
+      "sonarStatus": "PASS"
+    }
+  ],
+  "issues": [],
+  "memoryHighlights": [
+    "ms@2.1.3 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T11-53-52-777Z-ms-2-1-3.json",
+    "dayjs@1.11.23 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T10-53-52-777Z-dayjs-1-11-23.json",
+    "semver@7.8.6 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T09-53-52-777Z-semver-7-8-6.json",
+    "qs@6.17.2 => update_failed: Tirion exited with status failed",
+    "nanoid@3.3.20 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T08-53-52-777Z-nanoid-3-3-20.json"
+  ],
+  "modelUsed": "deterministic-morning-reporter",
+  "summaryText": "Checked 7 outdated and 5 vulnerable package(s). Queued 1, verified 1, fixed 0/0 SonarQube issue(s), opened 0 PR(s), staged 1 draft PR(s), and recorded 0 failure(s)/block(s). No errors or blocked gates occurred during this run."
+}
