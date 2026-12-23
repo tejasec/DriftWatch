@@ -164,7 +164,9 @@ export function buildTirionProfile(
     "--result-file",
     ctx.resultFile,
   ];
-  if (config.tirionAllowNetwork.length > 0) {
+  if (config.tirionAllowNetwork === "*") {
+    args.push("--allow-network");
+  } else if (config.tirionAllowNetwork.length > 0) {
     args.push(`--allow-network=${config.tirionAllowNetwork}`);
   }
   if (config.tirionModel.length > 0) {

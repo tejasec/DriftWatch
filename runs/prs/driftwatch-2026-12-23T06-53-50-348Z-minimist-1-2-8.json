@@ -1,0 +1,15 @@
+{
+  "runId": "driftwatch-2026-12-23T06-53-50-348Z",
+  "stagedAt": "2026-12-23T06:55:42.177Z",
+  "packageName": "minimist",
+  "currentVersion": "1.2.5",
+  "targetVersion": "1.2.8",
+  "branchName": "driftwatch/minimist-1-2-8",
+  "baseBranch": "main",
+  "commitSha": "34b407c",
+  "title": "chore(deps): bump minimist to 1.2.8",
+  "body": "## DriftWatch Update\n\n- **Package:** `minimist` (1.2.5 -> 1.2.8)\n- **Reason:** Security advisory (critical): Prototype Pollution in minimist\n- **Tirion Session:** `driftwatch-driftwatch-2026-12-23t06-53-50-348z-minimist`\n- **Tests:** PASS\n- **SonarQube Quality Gate:** PASS — Quality gate passed.\n\n### Tirion Summary\n{\"schema_version\":1,\"session_id\":\"sess_deca966efe6cd8c3\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"Updated npm package `minimist` from `1.2.5` to `1.2.8` to resolve the critical prototype pollution security advisory.\\n\\n### Summary of Changes\\n- **Files Changed:**\\n  - `package.json` (`minimist` dependency version updated to `1.2.8`)\\n  - `package-lock.json` (lockfile updated for `minimist` version `1.2.8`)\\n- **Test Results:**\\n  - Test suite ran successfully with all 27 tests passing (`node --test`).\",\"stop_reason\":\"end_turn\",\"tools\":{\"calls\":12,\"successes\":11,\"errors\":1,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_approved\":2,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"google\",\"provider_profile\":\"google\",\"model\":\"gemini-2.5-flash\",\"pricing\":{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false},\"reference_input_usd_micros_per_mtok\":300000,\"reference_output_usd_micros_per_mtok\":2500000,\"usd_origin\":\"local_estimate\",\"service_tier\":\"default\",\"accounting_available\":true,\"pin_rate_config_path\":[\"base_model_facts\",\"google:gemini-2.5-flash\"]}],\"turn\":{\"input_t",
+  "sonarStatus": "PASS",
+  "testsPassed": true,
+  "tirionSessionId": "driftwatch-driftwatch-2026-12-23t06-53-50-348z-minimist"
+}

@@ -1,0 +1,123 @@
+{
+  "runId": "driftwatch-2026-12-23T06-53-50-348Z",
+  "epochId": "driftwatch-2026-12-23T06-53-50-348Z",
+  "generatedAt": "2026-12-23T06:55:42.726Z",
+  "startedAt": "2026-12-23T06:53:52.780Z",
+  "targetRepoPath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/driftwatch-demo-target",
+  "durationMs": 109946,
+  "status": "succeeded",
+  "resumeCount": 0,
+  "crashNotes": [],
+  "counts": {
+    "totalOutdated": 7,
+    "totalVulnerable": 5,
+    "candidatesQueued": 1,
+    "updatedAndVerified": 1,
+    "prsOpened": 0,
+    "prsStaged": 1,
+    "failed": 0,
+    "selfHealed": 0,
+    "sonarIssuesFound": 0,
+    "sonarIssuesFixed": 0,
+    "skippedByPolicy": 0,
+    "skippedByMemory": 0
+  },
+  "outcomes": [
+    {
+      "name": "minimist",
+      "currentVersion": "1.2.5",
+      "targetVersion": "1.2.8",
+      "idempotencyKey": "driftwatch-2026-12-23T06-53-50-348Z:minimist@1.2.8",
+      "isVulnerable": true,
+      "severity": "critical",
+      "status": "updated_pr_staged",
+      "sessionId": "driftwatch-driftwatch-2026-12-23t06-53-50-348z-minimist",
+      "branchName": "driftwatch/minimist-1-2-8",
+      "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t06-53-50-348z-minimist-1-2-8",
+      "updater": {
+        "packageName": "minimist",
+        "targetVersion": "1.2.8",
+        "sessionId": "driftwatch-driftwatch-2026-12-23t06-53-50-348z-minimist",
+        "branchName": "driftwatch/minimist-1-2-8",
+        "worktreePath": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/state/worktrees/driftwatch-2026-12-23t06-53-50-348z-minimist-1-2-8",
+        "status": "succeeded",
+        "exitCode": 0,
+        "durationMs": 107440,
+        "summary": "{\"schema_version\":1,\"session_id\":\"sess_deca966efe6cd8c3\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"Updated npm package `minimist` from `1.2.5` to `1.2.8` to resolve the critical prototype pollution security advisory.\\n\\n### Summary of Changes\\n- **Files Changed:**\\n  - `package.json` (`minimist` dependency version updated to `1.2.8`)\\n  - `package-lock.json` (lockfile updated for `minimist` version `1.2.8`)\\n- **Test Results:**\\n  - Test suite ran successfully with all 27 tests passing (`node --test`).\",\"stop_reason\":\"end_turn\",\"tools\":{\"calls\":12,\"successes\":11,\"errors\":1,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_approved\":2,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":\"google\",\"provider_profile\":\"google\",\"model\":\"gemini-2.5-flash\",\"pricing\":{\"origin\":\"models_dev_reference\",\"estimate_only\":false,\"accounting_unavailable\":false},\"reference_input_usd_micros_per_mtok\":300000,\"reference_output_usd_micros_per_mtok\":2500000,\"usd_origin\":\"local_estimate\",\"service_tier\":\"default\",\"accounting_available\":true,\"pin_rate_config_path\":[\"base_model_facts\",\"google:gemini-2.5-flash\"]}],\"turn\":{\"input_t",
+        "stderrPreview": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (model_profiles.gemini-2-5-flash.base_model)\ntirion: session sess_deca966efe6cd8c3\ntool: read_slice, package.json\ntool: shell, npm test\ntool: shell, npm test, failed: exit 1\npermission: shell, allowed once by --allow-network\ntool: shell, npm install\ntool: shell, npm test\ntool: grep, minimist\ntool: grep, minimist\ntool: grep, minimist\ntool: apply_patch, package.json\npermission: shell, allowed once by --allow-network\ntool: shell, npm install\ntool: grep, minimist\ntool: shell, npm test\ntool: shell, git diff --stat\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: completed in 1m 45s, 12 tool calls, 1 file, gemini-2.",
+        "changedFiles": [
+          "package-lock.json",
+          "package.json"
+        ],
+        "resumedSession": false
+      },
+      "gate": {
+        "packageName": "minimist",
+        "targetVersion": "1.2.8",
+        "testsPassed": true,
+        "testExitCode": 0,
+        "testDurationMs": 779,
+        "testOutputPreview": "2.698587ms)\n  ✔ buildOrderReport filters by status and date and computes review queue metadata (7.179484ms)\n✔ reports (18.508617ms)\n▶ utils\n  ✔ generateId returns unique tokens with optional prefix and size (2.277929ms)\n  ✔ generateSku formats uppercase category prefix and 6-char suffix (0.252199ms)\n  ✔ safeParseJson parses valid JSON and returns fallback on invalid or non-string input (1.009454ms)\n  ✔ parseDurationMs handles numbers, duration strings, and fallbacks (1.277964ms)\n  ✔ formatDuration formats valid durations and throws on invalid input (0.503865ms)\n  ✔ isCompatibleSchemaVersion validates semver versions correctly (1.346533ms)\n  ✔ encodeQuery and decodeQuery round-trip structured filter objects (2.66842ms)\n  ✔ parseReportArgs parses CLI flags, aliases, and defaults (1.426375ms)\n✔ utils (12.472361ms)\nℹ tests 27\nℹ suites 5\nℹ pass 27\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 286.745215\n\nnpm notice run driftwatch-demo-target@1.0.0 test\nnpm notice run node --test",
+        "sonar": {
+          "status": "PASS",
+          "projectKey": "tejasec_driftwatch-demo-target",
+          "hostUrl": "https://sonarcloud.io",
+          "conditions": [
+            {
+              "metricKey": "new_reliability_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_security_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_maintainability_rating",
+              "status": "OK",
+              "actualValue": "1",
+              "errorThreshold": "1"
+            },
+            {
+              "metricKey": "new_security_hotspots_reviewed",
+              "status": "OK",
+              "actualValue": "100.0",
+              "errorThreshold": "100"
+            }
+          ],
+          "detail": "Quality gate passed.",
+          "checkedAt": "2026-12-23T06:55:42.156Z"
+        },
+        "gatePassed": true,
+        "prAction": "staged",
+        "prRef": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T06-53-50-348Z-minimist-1-2-8.json",
+        "blockReason": null
+      },
+      "attempts": 1,
+      "healAttempts": 0,
+      "updatedAt": "2026-12-23T06:55:42.177Z",
+      "error": null
+    }
+  ],
+  "prsReady": [
+    {
+      "packageName": "minimist",
+      "targetVersion": "1.2.8",
+      "mode": "staged",
+      "ref": "/home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T06-53-50-348Z-minimist-1-2-8.json",
+      "branchName": "driftwatch/minimist-1-2-8",
+      "sonarStatus": "PASS"
+    }
+  ],
+  "issues": [
+    "Capped updates to 1 of 7 eligible package(s)."
+  ],
+  "memoryHighlights": [
+    "minimist@1.2.8 => updated_pr_staged: /home/tejas/Documents/Third Year/Third Year/HelixNotes/Projects/Winter Hacks/Night Shift/DriftWatch/runs/prs/driftwatch-2026-12-23T06-53-50-348Z-minimist-1-2-8.json"
+  ],
+  "modelUsed": "deterministic-morning-reporter",
+  "summaryText": "Checked 7 outdated and 5 vulnerable package(s). Queued 1, verified 1, fixed 0/0 SonarQube issue(s), opened 0 PR(s), staged 1 draft PR(s), and recorded 0 failure(s)/block(s). Honest issues needing review: 1."
+}
